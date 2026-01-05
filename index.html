@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flujo de Ingreso & Aprovisionamiento | C&D</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --marfil: #F7F6F2;
+            --arena: #DBC4A8;
+            --chamois: #A68050;
+            --french-toast: #402D21;
+            --success: #5D8A66;
+            --info: #6B8CAE;
+            
+            --font-display: 'Playfair Display', Georgia, serif;
+            --font-body: 'Work Sans', sans-serif;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            background: var(--marfil);
+            color: var(--french-toast);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .header h1 {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            color: var(--french-toast);
+            margin-bottom: 0.5rem;
+        }
+        
+        .header p {
+            color: rgba(64, 45, 33, 0.7);
+            font-size: 1rem;
+        }
+        
+        /* Legend */
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+        }
+        
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+        }
+        
+        .legend-color.asociacion { background: var(--chamois); }
+        .legend-color.spa { background: var(--info); }
+        .legend-color.miembro { background: var(--success); }
+        
+        /* Flow Container */
+        .flow-container {
+            position: relative;
+            padding: 2rem 0;
+        }
+        
+        /* Phase Sections */
+        .phase-section {
+            margin-bottom: 3rem;
+        }
+        
+        .phase-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--arena);
+        }
+        
+        .phase-number {
+            width: 40px;
+            height: 40px;
+            background: var(--chamois);
+            color: var(--marfil);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        
+        .phase-title {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+        }
+        
+        .phase-subtitle {
+            font-size: 0.85rem;
+            color: rgba(64, 45, 33, 0.6);
+            margin-left: auto;
+        }
+        
+        /* Flow Grid */
+        .flow-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        /* Flow Cards */
+        .flow-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .flow-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(64, 45, 33, 0.12);
+        }
+        
+        .flow-card.active {
+            border-color: var(--chamois);
+            box-shadow: 0 15px 40px rgba(166, 128, 80, 0.2);
+        }
+        
+        .flow-card.asociacion { border-left: 4px solid var(--chamois); }
+        .flow-card.spa { border-left: 4px solid var(--info); }
+        .flow-card.miembro { border-left: 4px solid var(--success); }
+        
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .card-icon.asociacion { background: rgba(166, 128, 80, 0.15); color: var(--chamois); }
+        .card-icon.spa { background: rgba(107, 140, 174, 0.15); color: var(--info); }
+        .card-icon.miembro { background: rgba(93, 138, 102, 0.15); color: var(--success); }
+        
+        .card-icon svg {
+            width: 24px;
+            height: 24px;
+        }
+        
+        .card-title-group {
+            flex: 1;
+        }
+        
+        .card-step {
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: rgba(64, 45, 33, 0.5);
+            margin-bottom: 0.25rem;
+        }
+        
+        .card-title {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        .card-description {
+            font-size: 0.9rem;
+            color: rgba(64, 45, 33, 0.7);
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .card-tag {
+            font-size: 0.7rem;
+            font-weight: 500;
+            padding: 0.3rem 0.6rem;
+            border-radius: 50px;
+            background: var(--arena);
+            color: var(--french-toast);
+        }
+        
+        .card-tag.legal {
+            background: rgba(93, 138, 102, 0.15);
+            color: var(--success);
+        }
+        
+        .card-tag.important {
+            background: rgba(166, 128, 80, 0.2);
+            color: var(--chamois);
+        }
+        
+        /* Arrow connectors */
+        .arrow-down {
+            display: flex;
+            justify-content: center;
+            padding: 1rem 0;
+        }
+        
+        .arrow-down svg {
+            width: 32px;
+            height: 32px;
+            color: var(--arena);
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(5px); }
+        }
+        
+        /* Detail Panel */
+        .detail-panel {
+            position: fixed;
+            top: 0;
+            right: -450px;
+            width: 450px;
+            height: 100vh;
+            background: white;
+            box-shadow: -10px 0 40px rgba(64, 45, 33, 0.15);
+            padding: 2rem;
+            overflow-y: auto;
+            transition: right 0.4s ease;
+            z-index: 1000;
+        }
+        
+        .detail-panel.open {
+            right: 0;
+        }
+        
+        .detail-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            width: 36px;
+            height: 36px;
+            border: none;
+            background: var(--arena);
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        
+        .detail-close:hover {
+            background: var(--chamois);
+            color: var(--marfil);
+        }
+        
+        .detail-close svg {
+            width: 20px;
+            height: 20px;
+        }
+        
+        .detail-header {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--arena);
+        }
+        
+        .detail-phase {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--chamois);
+            margin-bottom: 0.5rem;
+        }
+        
+        .detail-title {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .detail-entity {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: 50px;
+        }
+        
+        .detail-entity.asociacion {
+            background: rgba(166, 128, 80, 0.15);
+            color: var(--chamois);
+        }
+        
+        .detail-entity.spa {
+            background: rgba(107, 140, 174, 0.15);
+            color: var(--info);
+        }
+        
+        .detail-body h4 {
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--french-toast);
+        }
+        
+        .detail-body p {
+            font-size: 0.9rem;
+            color: rgba(64, 45, 33, 0.8);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+        
+        .detail-list {
+            list-style: none;
+            margin-bottom: 1.5rem;
+        }
+        
+        .detail-list li {
+            font-size: 0.9rem;
+            color: rgba(64, 45, 33, 0.8);
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            border-bottom: 1px solid rgba(219, 196, 168, 0.5);
+        }
+        
+        .detail-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 6px;
+            height: 6px;
+            background: var(--chamois);
+            border-radius: 50%;
+        }
+        
+        .detail-warning {
+            background: rgba(166, 128, 80, 0.1);
+            border-left: 3px solid var(--chamois);
+            padding: 1rem;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 1.5rem;
+        }
+        
+        .detail-warning p {
+            font-size: 0.85rem;
+            margin: 0;
+            color: var(--french-toast);
+        }
+        
+        .detail-warning strong {
+            color: var(--chamois);
+        }
+        
+        /* Overlay */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(64, 45, 33, 0.3);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 999;
+        }
+        
+        .overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Diagram Section */
+        .diagram-section {
+            margin-top: 3rem;
+            padding: 2rem;
+            background: white;
+            border-radius: 20px;
+        }
+        
+        .diagram-title {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .entities-diagram {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .entity-box {
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+        }
+        
+        .entity-box.asociacion-box {
+            background: linear-gradient(135deg, rgba(166, 128, 80, 0.1), rgba(166, 128, 80, 0.05));
+            border: 2px solid var(--chamois);
+        }
+        
+        .entity-box.spa-box {
+            background: linear-gradient(135deg, rgba(107, 140, 174, 0.1), rgba(107, 140, 174, 0.05));
+            border: 2px solid var(--info);
+        }
+        
+        .entity-box h3 {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .entity-box .subtitle {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: rgba(64, 45, 33, 0.5);
+            margin-bottom: 1rem;
+        }
+        
+        .entity-list {
+            text-align: left;
+            font-size: 0.85rem;
+            color: rgba(64, 45, 33, 0.8);
+        }
+        
+        .entity-list li {
+            padding: 0.3rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .entity-list li svg {
+            width: 14px;
+            height: 14px;
+            flex-shrink: 0;
+        }
+        
+        .entity-list li.yes svg { color: var(--success); }
+        .entity-list li.no svg { color: #c0392b; }
+        
+        .connection-arrows {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .connection-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: rgba(64, 45, 33, 0.5);
+            text-align: center;
+            max-width: 120px;
+        }
+        
+        .connection-arrows svg {
+            width: 40px;
+            height: 24px;
+            color: var(--arena);
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .entities-diagram {
+                grid-template-columns: 1fr;
+            }
+            
+            .connection-arrows {
+                flex-direction: row;
+                transform: rotate(90deg);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+            
+            .detail-panel {
+                width: 100%;
+                right: -100%;
+            }
+            
+            .legend {
+                gap: 1rem;
+            }
+            
+            .phase-header {
+                flex-wrap: wrap;
+            }
+            
+            .phase-subtitle {
+                width: 100%;
+                margin-left: 0;
+                margin-top: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Flujo de Ingreso & Aprovisionamiento</h1>
+            <p>Proceso completo desde la solicitud hasta la participación en prácticas internas</p>
+        </header>
+        
+        <!-- Legend -->
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-color asociacion"></div>
+                <span>Asociación C&D (sin fines de lucro)</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color spa"></div>
+                <span>C&D Wellness SpA (comercial)</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color miembro"></div>
+                <span>Acciones del Miembro</span>
+            </div>
+        </div>
+        
+        <!-- Flow Container -->
+        <div class="flow-container">
+            
+            <!-- FASE 1: Ingreso -->
+            <section class="phase-section">
+                <div class="phase-header">
+                    <div class="phase-number">1</div>
+                    <h2 class="phase-title">Proceso de Ingreso</h2>
+                    <span class="phase-subtitle">Convertirse en Dromedario</span>
+                </div>
+                
+                <div class="flow-grid">
+                    <div class="flow-card miembro" data-step="1-1">
+                        <div class="card-header">
+                            <div class="card-icon miembro">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="8.5" cy="7" r="4"/>
+                                    <line x1="20" y1="8" x2="20" y2="14"/>
+                                    <line x1="23" y1="11" x2="17" y2="11"/>
+                                </svg>
+                            </div>
+                            <div class="card-title-group">
+                                <p class="card-step">Paso 1.1</p>
+                                <h3 class="card-title">Solicitud de Ingreso</h3>
+                            </div>
+                        </div>
+                        <p class="card-description">
+                            El interesado completa formulario con motivaciones, expectativas & compromiso con los valores de la asociación.
+                        </p>
+                        <div class="card-tags">
+                            <span class="card-tag">Formulario online</span>
+                            <span class="card-tag">Sin costo</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flow-card asociacion" data-step="1-2">
+                        <div class="card-header">
+                            <div class="card-icon asociacion">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="9" cy="7" r="4"/>
+                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                                </svg>
+                            </div>
+                            <div class="card-title-group">
+                                <p class="card-step">Paso 1.2</p>
+                                <h3 class="card-title">Entrevista con Camellos</h3>
+                            </div>
+                        </div>
+                        <p class="card-description">
+                            Conversación con facilitadores (Camellos) para evaluar idoneidad, resolver dudas & establecer expectativas.
+                        </p>
+                        <div class="card-tags">
+                            <span class="card-tag">Presencial o virtual</span>
+                            <span class="card-tag important">Evaluación</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flow-card spa" data-step="1-3">
+                        <div class="card-header">
+                            <div class="card-icon spa">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                                </svg>
+                            </div>
+                            <div class="card-title-group">
+                                <p class="card-step">Paso 1.3</p>
+                                <h3 class="card-title">Taller de Reducción de Riesgos</h3>
+                            </div>
+                        </div>
+                        <p class="card-description">
+                            Formación obligatoria sobre uso consciente, interacciones & protocolos. Servicio educativo de la SpA.
+                        </p>
+                        <div class="card-tags">
+                            <span class="card-tag">Facturado por SpA</span>
+                            <span class="card-tag important">Obligatorio</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flow-card asociacion" data-step="1-4">
+                        <div class="card-header">
+                            <div class="card-icon asociacion">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                    <polyline points="14 2 14 8 20 8"/>
+                                    <line x1="16" y1="13" x2="8" y2="13"/>
+                                    <line x1="16" y1="17" x2="8" y2="17"/>
+                                </svg>
+                            </div>
+                            <div class="card-title-group">
+                                <p class="card-step">Paso 1.4</p>
+                                <h3 class="card-title">Firma de Estatutos</h3>
+                            </div>
+                        </div>
+                        <p class="card-description">
+                            Aceptación formal del reglamento interno, compromisos & derechos como miembro de la asociación.
+                        </p>
+                        <div class="card-tags">
+                            <span class="card-tag legal">Documento legal</span>
+                            <span class="card-tag">Vinculante</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <div class="arrow-down">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 5v14M5 12l7 7 7-7"/>
+                </svg>
+            </div>
+            
+            <!-- FASE 2: Participación -->
+            <section class="phase-section">
+                <div class="phase-header">
+                    <div class="phase-number">2</div>
+                    <h2 class="phase-title">Participación Activa</h2>
+                    <span class="phase-subtitle">Prácticas internas exclusivas</span>
+                </div>
+                
+                <div class="flow-grid">
+                    <div class="flow-card miembro" data-step="2-1">
+                        <div class="card-header">
+                            <div class="card-icon miembro">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                                </svg>
+                            </div>
+                            <div class="card-title-group">
+                                <p class="card-step">Paso 2.1</p>
+                                <h3 class="card-title">Acceso al Portal de Miembros</h3>
+                            </div>
+                        </div>
+                        <p class="card-description">
+                            Credenciales de acceso al portal exclusivo con calendario, recursos & coordinación de prácticas.
+                        </p>
+                        <div class="card-tags">
+                            <span class="card-tag">Solo miembros</span>
+                            <span class="card-tag">Portal privado</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flow-card asociacion" data-step="2-2">
+                        <div class="card-header">
+                            <div class="card-icon asociacion">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+                                    <line x1="9" y1="9" x2="9.01" y2="9"/>
+                                    <line x1="15" y1="9" x2="15.01" y2="9"/>
+                                </svg>
+                            </div>
+                            <div class="card-title-group">
+                                <p class="card-step">Paso 2.2</p>
+                                <h3 class="card-title">Círculos de Práctica</h3>
+                            </div>
+                        </div>
+                        <p class="card-description">
+                            Encuentros comunitarios para compartir experiencias, integración & aprendizaje colectivo.
+                        </p>
+                        <div class="card-tags">
+                            <span class="card-tag">Actividad interna</span>
+                            <span class="card-tag">Sin costo</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flow-card asociacion" data-step="2-3">
+                        <div class="card-header">
+                            <div class="card-icon asociacion">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/>
+                                </svg>
+                            </div>
+                            <div class="card-title-group">
+                                <p class="card-step">Paso 2.3</p>
+                                <h3 class="card-title">Autocultivo Comunitario</h3>
+                            </div>
+                        </div>
+                        <p class="card-description">
+                            Participación en prácticas de cultivo colectivo. El resultado es de uso exclusivo de los socios participantes.
+                        </p>
+                        <div class="card-tags">
+                            <span class="card-tag legal">No comercial</span>
+                            <span class="card-tag important">Uso interno</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <div class="arrow-down">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 5v14M5 12l7 7 7-7"/>
+                </svg>
+            </div>
+            
+            <!-- FASE 3: Aprovisionamiento -->
+            <section class="phase-section">
+                <div class="phase-header">
+                    <div class="phase-number">3</div>
+                    <h2 class="phase-title">Aprovisionamiento</h2>
+                    <span class="phase-subtitle">Acceso contextualizado a prácticas</span>
+                </div>
+                
+                <div class="flow-grid">
+                    <div class="flow-card miembro" data-step="3-1">
+                        <div class="card-header">
+                            <div class="card-icon miembro">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="17 8 12 3 7 8"/>
+                                    <line x1="12" y1="3" x2="12" y2="15"/>
+                                </svg>
+                            </div>
+                            <div class="card-title-group">
+                                <p class="card-step">Paso 3.1</p>
+                                <h3 class="card-title">Solicitud de Participación</h3>
+                            </div>
+                        </div>
+                        <p class="card-description">
+                            El Dromedario solicita participar en una práctica específica a través del portal interno.
+                        </p>
+                        <div class="card-tags">
+                            <span class="card-tag">Portal interno</span>
+                            <span class="card-tag">Registro documentado</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flow-card asociacion" data-step="3-2">
+                        <div class="card-header">
+                            <div class="card-icon asociacion">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                    <polyline points="22 4 12 14.01 9 11.01"/>
+                                </svg>
+                            </div>
+                            <div class="card-title-group">
+                                <p class="card-step">Paso 3.2</p>
+                                <h3 class="card-title">Evaluación por Facilitador</h3>
+                            </div>
+                        </div>
+                        <p class="card-description">
+                            Un Camello evalúa la solicitud considerando el proceso personal del miembro & el contexto apropiado.
+                        </p>
+                        <div class="card-tags">
+                            <span class="card-tag important">Evaluación individual</span>
+                            <span class="card-tag">Documentado</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flow-card asociacion" data-step="3-3">
+                        <div class="card-header">
+                            <div class="card-icon asociacion">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <path d="M12 6v6l4 2"/>
+                                </svg>
+                            </div>
+                            <div class="card-title-group">
+                                <p class="card-step">Paso 3.3</p>
+                                <h3 class="card-title">Asignación de Práctica</h3>
+                            </div>
+                        </div>
+                        <p class="card-description">
+                            Se agenda la participación en un contexto específico: círculo, sesión acompañada o práctica educativa.
+                        </p>
+                        <div class="card-tags">
+                            <span class="card-tag legal">Contexto definido</span>
+                            <span class="card-tag">Fecha & lugar</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flow-card asociacion" data-step="3-4">
+                        <div class="card-header">
+                            <div class="card-icon asociacion">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                </svg>
+                            </div>
+                            <div class="card-title-group">
+                                <p class="card-step">Paso 3.4</p>
+                                <h3 class="card-title">Consumo Contextualizado</h3>
+                            </div>
+                        </div>
+                        <p class="card-description">
+                            La práctica ocurre en el contexto acordado, con acompañamiento de facilitadores. No hay "entrega" sino participación.
+                        </p>
+                        <div class="card-tags">
+                            <span class="card-tag legal">No es distribución</span>
+                            <span class="card-tag important">Práctica interna</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <div class="arrow-down">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 5v14M5 12l7 7 7-7"/>
+                </svg>
+            </div>
+            
+            <!-- FASE 4: Integración -->
+            <section class="phase-section">
+                <div class="phase-header">
+                    <div class="phase-number">4</div>
+                    <h2 class="phase-title">Integración & Continuidad</h2>
+                    <span class="phase-subtitle">Cierre del ciclo</span>
+                </div>
+                
+                <div class="flow-grid">
+                    <div class="flow-card asociacion" data-step="4-1">
+                        <div class="card-header">
+                            <div class="card-icon asociacion">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                                </svg>
+                            </div>
+                            <div class="card-title-group">
+                                <p class="card-step">Paso 4.1</p>
+                                <h3 class="card-title">Sesión de Integración</h3>
+                            </div>
+                        </div>
+                        <p class="card-description">
+                            Espacio de reflexión post-práctica con facilitadores para procesar la experiencia & extraer aprendizajes.
+                        </p>
+                        <div class="card-tags">
+                            <span class="card-tag">Acompañamiento</span>
+                            <span class="card-tag">Opcional</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flow-card asociacion" data-step="4-2">
+                        <div class="card-header">
+                            <div class="card-icon asociacion">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                    <polyline points="14 2 14 8 20 8"/>
+                                    <line x1="12" y1="18" x2="12" y2="12"/>
+                                    <line x1="9" y1="15" x2="15" y2="15"/>
+                                </svg>
+                            </div>
+                            <div class="card-title-group">
+                                <p class="card-step">Paso 4.2</p>
+                                <h3 class="card-title">Registro & Documentación</h3>
+                            </div>
+                        </div>
+                        <p class="card-description">
+                            Se documenta la participación del miembro para trazabilidad interna. Sin datos personales sensibles externos.
+                        </p>
+                        <div class="card-tags">
+                            <span class="card-tag legal">Trazabilidad</span>
+                            <span class="card-tag">Confidencial</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flow-card miembro" data-step="4-3">
+                        <div class="card-header">
+                            <div class="card-icon miembro">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="23 4 23 10 17 10"/>
+                                    <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                                </svg>
+                            </div>
+                            <div class="card-title-group">
+                                <p class="card-step">Paso 4.3</p>
+                                <h3 class="card-title">Continuidad como Miembro</h3>
+                            </div>
+                        </div>
+                        <p class="card-description">
+                            El Dromedario continúa su participación en la comunidad, pudiendo acceder a nuevas prácticas según su proceso.
+                        </p>
+                        <div class="card-tags">
+                            <span class="card-tag">Ciclo continuo</span>
+                            <span class="card-tag">Membresía activa</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+        <!-- Entities Diagram -->
+        <div class="diagram-section">
+            <h3 class="diagram-title">Separación de Entidades</h3>
+            
+            <div class="entities-diagram">
+                <div class="entity-box asociacion-box">
+                    <h3>Asociación C&D</h3>
+                    <p class="subtitle">Sin fines de lucro</p>
+                    <ul class="entity-list">
+                        <li class="yes">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            Membresía & comunidad
+                        </li>
+                        <li class="yes">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            Autocultivo comunitario
+                        </li>
+                        <li class="yes">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            Prácticas con psilocibina
+                        </li>
+                        <li class="yes">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            Círculos de integración
+                        </li>
+                        <li class="no">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                            No factura
+                        </li>
+                        <li class="no">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                            No vende / distribuye
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="connection-arrows">
+                    <svg viewBox="0 0 60 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="5" y1="12" x2="55" y2="12"/>
+                        <polyline points="50 7 55 12 50 17"/>
+                        <polyline points="10 7 5 12 10 17"/>
+                    </svg>
+                    <p class="connection-label">Contratos de servicios (no sustancias)</p>
+                    <svg viewBox="0 0 60 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="5" y1="12" x2="55" y2="12"/>
+                        <polyline points="50 7 55 12 50 17"/>
+                        <polyline points="10 7 5 12 10 17"/>
+                    </svg>
+                </div>
+                
+                <div class="entity-box spa-box">
+                    <h3>C&D Wellness SpA</h3>
+                    <p class="subtitle">Entidad comercial</p>
+                    <ul class="entity-list">
+                        <li class="yes">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            Venta de adaptógenos
+                        </li>
+                        <li class="yes">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            Cacao ceremonial
+                        </li>
+                        <li class="yes">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            Talleres educativos
+                        </li>
+                        <li class="yes">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            Consultoría & documentación
+                        </li>
+                        <li class="yes">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            Factura & cobra
+                        </li>
+                        <li class="no">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                            No toca sustancia fiscalizada
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Detail Panel -->
+    <div class="overlay" id="overlay"></div>
+    <div class="detail-panel" id="detailPanel">
+        <button class="detail-close" id="detailClose">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+        </button>
+        <div class="detail-header">
+            <p class="detail-phase" id="detailPhase"></p>
+            <h2 class="detail-title" id="detailTitle"></h2>
+            <span class="detail-entity" id="detailEntity"></span>
+        </div>
+        <div class="detail-body" id="detailBody"></div>
+    </div>
+    
+    <script>
+        // Step details data
+        const stepDetails = {
+            '1-1': {
+                phase: 'Fase 1 - Ingreso',
+                title: 'Solicitud de Ingreso',
+                entity: 'miembro',
+                entityLabel: 'Acción del Interesado',
+                content: `
+                    <h4>Descripción</h4>
+                    <p>El proceso inicia cuando una persona interesada completa el formulario de solicitud de membresía. Este formulario recoge información básica, motivaciones para unirse a la comunidad, expectativas y un compromiso inicial con los valores de la asociación.</p>
+                    
+                    <h4>Información requerida</h4>
+                    <ul class="detail-list">
+                        <li>Datos de contacto básicos</li>
+                        <li>Motivaciones personales</li>
+                        <li>Experiencia previa (si aplica)</li>
+                        <li>Expectativas de la membresía</li>
+                        <li>Compromiso con valores de la asociación</li>
+                    </ul>
+                    
+                    <div class="detail-warning">
+                        <p><strong>Importante:</strong> No se solicita información médica ni se promete acceso a sustancias en este formulario. El enfoque es la pertenencia a una comunidad de estudio & práctica.</p>
+                    </div>
+                    
+                    <h4>Siguiente paso</h4>
+                    <p>Tras recibir la solicitud, se agenda una entrevista con facilitadores (Camellos) para conocer mejor al interesado.</p>
+                `
+            },
+            '1-2': {
+                phase: 'Fase 1 - Ingreso',
+                title: 'Entrevista con Camellos',
+                entity: 'asociacion',
+                entityLabel: 'Asociación C&D',
+                content: `
+                    <h4>Descripción</h4>
+                    <p>Los facilitadores de la asociación (Camellos) realizan una conversación con el interesado para evaluar su idoneidad, resolver dudas y establecer expectativas claras sobre lo que significa ser miembro.</p>
+                    
+                    <h4>Objetivos de la entrevista</h4>
+                    <ul class="detail-list">
+                        <li>Conocer las motivaciones reales del interesado</li>
+                        <li>Evaluar comprensión de los valores comunitarios</li>
+                        <li>Identificar posibles contraindicaciones</li>
+                        <li>Resolver dudas sobre la asociación</li>
+                        <li>Establecer expectativas realistas</li>
+                    </ul>
+                    
+                    <div class="detail-warning">
+                        <p><strong>Clave legal:</strong> La entrevista documenta que el ingreso es voluntario, informado y que el interesado comprende que no está "comprando un producto" sino uniéndose a una comunidad con prácticas internas.</p>
+                    </div>
+                    
+                    <h4>Resultado</h4>
+                    <p>La entrevista puede resultar en aprobación, rechazo o solicitud de más información. No todos los interesados son aceptados.</p>
+                `
+            },
+            '1-3': {
+                phase: 'Fase 1 - Ingreso',
+                title: 'Taller de Reducción de Riesgos',
+                entity: 'spa',
+                entityLabel: 'C&D Wellness SpA',
+                content: `
+                    <h4>Descripción</h4>
+                    <p>Formación obligatoria sobre uso consciente, interacciones, contraindicaciones y protocolos de seguridad. Este servicio es prestado y facturado por la SpA, no por la asociación.</p>
+                    
+                    <h4>Contenido del taller</h4>
+                    <ul class="detail-list">
+                        <li>Farmacología básica de psilocibina</li>
+                        <li>Interacciones con medicamentos</li>
+                        <li>Contraindicaciones médicas y psicológicas</li>
+                        <li>Protocolos de preparación (set & setting)</li>
+                        <li>Manejo de experiencias difíciles</li>
+                        <li>Integración post-experiencia</li>
+                    </ul>
+                    
+                    <div class="detail-warning">
+                        <p><strong>Separación de entidades:</strong> La SpA factura este servicio educativo. El dinero pagado es por <em>educación</em>, no por acceso a sustancias. Esto justifica ingresos de forma legal.</p>
+                    </div>
+                    
+                    <h4>Certificación</h4>
+                    <p>Al completar el taller, el participante recibe un certificado que habilita su ingreso formal a la asociación.</p>
+                `
+            },
+            '1-4': {
+                phase: 'Fase 1 - Ingreso',
+                title: 'Firma de Estatutos',
+                entity: 'asociacion',
+                entityLabel: 'Asociación C&D',
+                content: `
+                    <h4>Descripción</h4>
+                    <p>El interesado firma formalmente los estatutos de la asociación, aceptando el reglamento interno, compromisos y derechos como miembro (Dromedario).</p>
+                    
+                    <h4>Documentos firmados</h4>
+                    <ul class="detail-list">
+                        <li>Estatutos de la asociación</li>
+                        <li>Reglamento interno</li>
+                        <li>Compromiso de confidencialidad</li>
+                        <li>Declaración de voluntariedad</li>
+                        <li>Aceptación de responsabilidad personal</li>
+                    </ul>
+                    
+                    <div class="detail-warning">
+                        <p><strong>Clave legal:</strong> Los estatutos NO mencionan "venta", "distribución" ni "productos". Hablan de "prácticas internas", "estudio", "cultivo comunitario" y "uso exclusivo de socios".</p>
+                    </div>
+                    
+                    <h4>Resultado</h4>
+                    <p>Con la firma, el interesado se convierte oficialmente en Dromedario (miembro usuario) de la asociación.</p>
+                `
+            },
+            '2-1': {
+                phase: 'Fase 2 - Participación',
+                title: 'Acceso al Portal de Miembros',
+                entity: 'miembro',
+                entityLabel: 'Dromedario',
+                content: `
+                    <h4>Descripción</h4>
+                    <p>El nuevo miembro recibe credenciales de acceso al portal exclusivo donde puede ver el calendario de actividades, recursos educativos y coordinar su participación en prácticas.</p>
+                    
+                    <h4>Funcionalidades del portal</h4>
+                    <ul class="detail-list">
+                        <li>Calendario de círculos y actividades</li>
+                        <li>Biblioteca de recursos educativos</li>
+                        <li>Directorio de facilitadores (Camellos)</li>
+                        <li>Sistema de solicitud de prácticas</li>
+                        <li>Foro interno de la comunidad</li>
+                        <li>Historial personal de participación</li>
+                    </ul>
+                    
+                    <div class="detail-warning">
+                        <p><strong>Importante:</strong> El portal NO es una "tienda" ni tiene "catálogo de productos". Es una herramienta de coordinación comunitaria.</p>
+                    </div>
+                `
+            },
+            '2-2': {
+                phase: 'Fase 2 - Participación',
+                title: 'Círculos de Práctica',
+                entity: 'asociacion',
+                entityLabel: 'Asociación C&D',
+                content: `
+                    <h4>Descripción</h4>
+                    <p>Encuentros comunitarios regulares donde los miembros comparten experiencias, procesan aprendizajes y fortalecen los vínculos de la comunidad.</p>
+                    
+                    <h4>Tipos de círculos</h4>
+                    <ul class="detail-list">
+                        <li>Círculos de integración post-experiencia</li>
+                        <li>Círculos de preparación (set & setting)</li>
+                        <li>Círculos de estudio micológico</li>
+                        <li>Círculos de meditación y respiración</li>
+                        <li>Círculos de bienvenida a nuevos miembros</li>
+                    </ul>
+                    
+                    <div class="detail-warning">
+                        <p><strong>Clave legal:</strong> Los círculos son actividades comunitarias legítimas que no involucran necesariamente sustancias. Construyen el tejido social que justifica la existencia de la asociación.</p>
+                    </div>
+                `
+            },
+            '2-3': {
+                phase: 'Fase 2 - Participación',
+                title: 'Autocultivo Comunitario',
+                entity: 'asociacion',
+                entityLabel: 'Asociación C&D',
+                content: `
+                    <h4>Descripción</h4>
+                    <p>Los miembros participan en prácticas de cultivo colectivo. El resultado de este cultivo es de uso exclusivo de los socios que participaron en el proceso.</p>
+                    
+                    <h4>Características del modelo</h4>
+                    <ul class="detail-list">
+                        <li>Cultivo colectivo, no individual</li>
+                        <li>Participación activa de los miembros</li>
+                        <li>No hay "stock" ni "inventario"</li>
+                        <li>Uso exclusivo de participantes</li>
+                        <li>Documentación de trazabilidad interna</li>
+                    </ul>
+                    
+                    <div class="detail-warning">
+                        <p><strong>Clave legal:</strong> Este modelo replica la lógica de los clubes cannábicos que han resistido mejor jurídicamente: no hay "producto" que se "entrega", hay una práctica colectiva cuyos frutos son de uso interno.</p>
+                    </div>
+                    
+                    <h4>Diferencia con distribución</h4>
+                    <p>No existe una "línea de productos", un "catálogo" ni un "stock asignado a individuos". El cultivo es parte de la práctica comunitaria.</p>
+                `
+            },
+            '3-1': {
+                phase: 'Fase 3 - Aprovisionamiento',
+                title: 'Solicitud de Participación',
+                entity: 'miembro',
+                entityLabel: 'Dromedario',
+                content: `
+                    <h4>Descripción</h4>
+                    <p>Cuando un Dromedario desea participar en una práctica que involucra hongos con psilocibina, realiza una solicitud a través del portal interno.</p>
+                    
+                    <h4>Información de la solicitud</h4>
+                    <ul class="detail-list">
+                        <li>Tipo de práctica solicitada</li>
+                        <li>Contexto y propósito personal</li>
+                        <li>Fechas de disponibilidad</li>
+                        <li>Estado de salud actual</li>
+                        <li>Medicamentos en uso (si aplica)</li>
+                    </ul>
+                    
+                    <div class="detail-warning">
+                        <p><strong>Importante:</strong> La solicitud NO es un "pedido" ni una "compra". Es una manifestación de interés en participar de una práctica comunitaria.</p>
+                    </div>
+                `
+            },
+            '3-2': {
+                phase: 'Fase 3 - Aprovisionamiento',
+                title: 'Evaluación por Facilitador',
+                entity: 'asociacion',
+                entityLabel: 'Asociación C&D',
+                content: `
+                    <h4>Descripción</h4>
+                    <p>Un Camello (facilitador) evalúa cada solicitud de manera individual, considerando el proceso personal del miembro, su historial en la comunidad y el contexto apropiado.</p>
+                    
+                    <h4>Criterios de evaluación</h4>
+                    <ul class="detail-list">
+                        <li>Participación previa en círculos</li>
+                        <li>Tiempo desde última práctica</li>
+                        <li>Estado emocional y mental actual</li>
+                        <li>Contraindicaciones médicas</li>
+                        <li>Claridad de intención</li>
+                        <li>Disponibilidad de contexto adecuado</li>
+                    </ul>
+                    
+                    <div class="detail-warning">
+                        <p><strong>Clave legal:</strong> Esta evaluación individual demuestra que no hay "entrega automática" ni "venta a demanda". Cada participación es considerada en su contexto específico.</p>
+                    </div>
+                    
+                    <h4>Posibles resultados</h4>
+                    <p>Aprobación, postergación (si no es el momento adecuado), o derivación a otras prácticas preparatorias.</p>
+                `
+            },
+            '3-3': {
+                phase: 'Fase 3 - Aprovisionamiento',
+                title: 'Asignación de Práctica',
+                entity: 'asociacion',
+                entityLabel: 'Asociación C&D',
+                content: `
+                    <h4>Descripción</h4>
+                    <p>Tras la aprobación, se agenda la participación del Dromedario en un contexto específico: puede ser un círculo grupal, una sesión acompañada individual, o una práctica educativa.</p>
+                    
+                    <h4>Tipos de contextos</h4>
+                    <ul class="detail-list">
+                        <li>Círculo ceremonial grupal</li>
+                        <li>Sesión individual acompañada</li>
+                        <li>Práctica de microdosis guiada</li>
+                        <li>Retiro comunitario</li>
+                    </ul>
+                    
+                    <div class="detail-warning">
+                        <p><strong>Clave legal:</strong> La práctica siempre ocurre en un CONTEXTO definido, no como "entrega de producto para uso libre". Esto distingue radicalmente el modelo de la distribución.</p>
+                    </div>
+                    
+                    <h4>Documentación</h4>
+                    <p>Se genera un registro interno con fecha, contexto, facilitadores responsables y participantes.</p>
+                `
+            },
+            '3-4': {
+                phase: 'Fase 3 - Aprovisionamiento',
+                title: 'Consumo Contextualizado',
+                entity: 'asociacion',
+                entityLabel: 'Asociación C&D',
+                content: `
+                    <h4>Descripción</h4>
+                    <p>La práctica ocurre en el contexto acordado, con presencia y acompañamiento de facilitadores (Camellos). No hay "entrega" de sustancia sino participación en una práctica comunitaria.</p>
+                    
+                    <h4>Elementos del contexto</h4>
+                    <ul class="detail-list">
+                        <li>Espacio físico preparado (set & setting)</li>
+                        <li>Facilitadores presentes</li>
+                        <li>Protocolo de seguridad activo</li>
+                        <li>Tiempo de preparación previo</li>
+                        <li>Espacio de cierre e integración</li>
+                    </ul>
+                    
+                    <div class="detail-warning">
+                        <p><strong>Diferencia fundamental:</strong> El Dromedario NO "recibe un producto para llevarse". Participa de una práctica que ocurre en un lugar y momento específico, con acompañamiento. Esto es lo que diferencia una asociación de un punto de distribución.</p>
+                    </div>
+                    
+                    <h4>Lo que NO ocurre</h4>
+                    <p>No hay "menú de dosis", no hay "stock asignado", no hay "entrega para uso posterior fuera del contexto".</p>
+                `
+            },
+            '4-1': {
+                phase: 'Fase 4 - Integración',
+                title: 'Sesión de Integración',
+                entity: 'asociacion',
+                entityLabel: 'Asociación C&D',
+                content: `
+                    <h4>Descripción</h4>
+                    <p>Espacio de reflexión post-práctica donde facilitadores acompañan al Dromedario a procesar su experiencia, extraer aprendizajes e integrarlos a su vida cotidiana.</p>
+                    
+                    <h4>Elementos de la integración</h4>
+                    <ul class="detail-list">
+                        <li>Conversación sobre la experiencia</li>
+                        <li>Identificación de insights</li>
+                        <li>Herramientas de integración</li>
+                        <li>Recomendaciones de autocuidado</li>
+                        <li>Derivación si es necesario</li>
+                    </ul>
+                    
+                    <div class="detail-warning">
+                        <p><strong>Valor agregado:</strong> La integración demuestra que la asociación se preocupa por el proceso completo del miembro, no solo por la "entrega de sustancia".</p>
+                    </div>
+                `
+            },
+            '4-2': {
+                phase: 'Fase 4 - Integración',
+                title: 'Registro & Documentación',
+                entity: 'asociacion',
+                entityLabel: 'Asociación C&D',
+                content: `
+                    <h4>Descripción</h4>
+                    <p>Se documenta la participación del miembro para trazabilidad interna. Esta documentación es confidencial y no contiene información que pueda ser usada externamente.</p>
+                    
+                    <h4>Información registrada</h4>
+                    <ul class="detail-list">
+                        <li>Fecha y tipo de práctica</li>
+                        <li>Facilitadores responsables</li>
+                        <li>Contexto general</li>
+                        <li>Observaciones relevantes</li>
+                        <li>Seguimiento recomendado</li>
+                    </ul>
+                    
+                    <div class="detail-warning">
+                        <p><strong>Clave legal:</strong> La documentación demuestra trazabilidad y seriedad, pero está diseñada para NO ser autoincriminatoria. No menciona cantidades, dosificaciones específicas ni lenguaje de retail.</p>
+                    </div>
+                `
+            },
+            '4-3': {
+                phase: 'Fase 4 - Integración',
+                title: 'Continuidad como Miembro',
+                entity: 'miembro',
+                entityLabel: 'Dromedario',
+                content: `
+                    <h4>Descripción</h4>
+                    <p>El Dromedario continúa su vida como miembro activo de la comunidad, pudiendo participar en círculos, actividades educativas y, cuando sea apropiado, solicitar nuevas prácticas.</p>
+                    
+                    <h4>Actividades continuas</h4>
+                    <ul class="detail-list">
+                        <li>Participación en círculos de integración</li>
+                        <li>Asistencia a talleres educativos</li>
+                        <li>Colaboración en actividades comunitarias</li>
+                        <li>Mentoría a nuevos miembros (opcional)</li>
+                        <li>Contribución al cultivo comunitario</li>
+                    </ul>
+                    
+                    <div class="detail-warning">
+                        <p><strong>Modelo sostenible:</strong> La membresía no es "transaccional" (pagar → recibir sustancia). Es una pertenencia continua a una comunidad con prácticas diversas.</p>
+                    </div>
+                    
+                    <h4>Evolución posible</h4>
+                    <p>Con el tiempo, algunos Dromedarios pueden ser invitados a formarse como Camellos (facilitadores), contribuyendo así al crecimiento orgánico de la comunidad.</p>
+                `
+            }
+        };
+        
+        // DOM elements
+        const cards = document.querySelectorAll('.flow-card');
+        const detailPanel = document.getElementById('detailPanel');
+        const overlay = document.getElementById('overlay');
+        const detailClose = document.getElementById('detailClose');
+        const detailPhase = document.getElementById('detailPhase');
+        const detailTitle = document.getElementById('detailTitle');
+        const detailEntity = document.getElementById('detailEntity');
+        const detailBody = document.getElementById('detailBody');
+        
+        // Open detail panel
+        function openDetail(step) {
+            const data = stepDetails[step];
+            if (!data) return;
+            
+            detailPhase.textContent = data.phase;
+            detailTitle.textContent = data.title;
+            detailEntity.textContent = data.entityLabel;
+            detailEntity.className = `detail-entity ${data.entity}`;
+            detailBody.innerHTML = data.content;
+            
+            detailPanel.classList.add('open');
+            overlay.classList.add('open');
+            
+            // Mark active card
+            cards.forEach(c => c.classList.remove('active'));
+            document.querySelector(`[data-step="${step}"]`)?.classList.add('active');
+        }
+        
+        // Close detail panel
+        function closeDetail() {
+            detailPanel.classList.remove('open');
+            overlay.classList.remove('open');
+            cards.forEach(c => c.classList.remove('active'));
+        }
+        
+        // Event listeners
+        cards.forEach(card => {
+            card.addEventListener('click', () => {
+                const step = card.dataset.step;
+                openDetail(step);
+            });
+        });
+        
+        detailClose.addEventListener('click', closeDetail);
+        overlay.addEventListener('click', closeDetail);
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeDetail();
+        });
+    </script>
+</body>
+</html>

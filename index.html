@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Flujo de Ingreso & Aprovisionamiento | C&D</title>
+    <title>Flujo Definitivo de Ingreso & Aprovisionamiento | C&D</title>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,6 +17,7 @@
             --french-toast: #402D21;
             --success: #5D8A66;
             --info: #6B8CAE;
+            --warning: #C4955A;
             
             --font-display: 'Playfair Display', Georgia, serif;
             --font-body: 'Work Sans', sans-serif;
@@ -44,7 +45,7 @@
         /* Header */
         .header {
             text-align: center;
-            margin-bottom: 3rem;
+            margin-bottom: 2rem;
         }
         
         .header h1 {
@@ -59,11 +60,88 @@
             font-size: 1rem;
         }
         
+        .header-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--success);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+        
+        .header-badge svg {
+            width: 16px;
+            height: 16px;
+        }
+        
+        /* Timeline indicator */
+        .timeline-bar {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem 2rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+            box-shadow: 0 4px 20px rgba(64, 45, 33, 0.08);
+        }
+        
+        .timeline-title {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+        }
+        
+        .timeline-days {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .timeline-day {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: var(--arena);
+            color: var(--french-toast);
+            position: relative;
+        }
+        
+        .timeline-day.active {
+            background: var(--chamois);
+            color: white;
+        }
+        
+        .timeline-day.complete {
+            background: var(--success);
+            color: white;
+        }
+        
+        .timeline-connector {
+            width: 20px;
+            height: 2px;
+            background: var(--arena);
+        }
+        
+        .timeline-connector.complete {
+            background: var(--success);
+        }
+        
         /* Legend */
         .legend {
             display: flex;
             justify-content: center;
-            gap: 2rem;
+            gap: 1.5rem;
             margin-bottom: 2rem;
             flex-wrap: wrap;
         }
@@ -72,42 +150,37 @@
             display: flex;
             align-items: center;
             gap: 0.5rem;
-            font-size: 0.85rem;
+            font-size: 0.75rem;
         }
         
         .legend-color {
-            width: 16px;
-            height: 16px;
-            border-radius: 4px;
+            width: 12px;
+            height: 12px;
+            border-radius: 3px;
         }
         
         .legend-color.asociacion { background: var(--chamois); }
         .legend-color.spa { background: var(--info); }
         .legend-color.miembro { background: var(--success); }
-        
-        /* Flow Container */
-        .flow-container {
-            position: relative;
-            padding: 2rem 0;
-        }
+        .legend-color.autonoma { background: var(--warning); }
         
         /* Phase Sections */
         .phase-section {
-            margin-bottom: 3rem;
+            margin-bottom: 2rem;
         }
         
         .phase-header {
             display: flex;
             align-items: center;
             gap: 1rem;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.25rem;
             padding-bottom: 0.75rem;
             border-bottom: 2px solid var(--arena);
         }
         
         .phase-number {
-            width: 40px;
-            height: 40px;
+            width: 36px;
+            height: 36px;
             background: var(--chamois);
             color: var(--marfil);
             border-radius: 50%;
@@ -116,32 +189,37 @@
             justify-content: center;
             font-family: var(--font-display);
             font-weight: 700;
-            font-size: 1.1rem;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+        
+        .phase-info {
+            flex: 1;
         }
         
         .phase-title {
             font-family: var(--font-display);
-            font-size: 1.4rem;
+            font-size: 1.2rem;
         }
         
-        .phase-subtitle {
-            font-size: 0.85rem;
-            color: rgba(64, 45, 33, 0.6);
-            margin-left: auto;
+        .phase-timing {
+            font-size: 0.75rem;
+            color: var(--chamois);
+            font-weight: 600;
         }
         
         /* Flow Grid */
         .flow-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.5rem;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
         }
         
         /* Flow Cards */
         .flow-card {
             background: white;
-            border-radius: 16px;
-            padding: 1.5rem;
+            border-radius: 14px;
+            padding: 1.25rem;
             position: relative;
             cursor: pointer;
             transition: all 0.3s ease;
@@ -149,30 +227,30 @@
         }
         
         .flow-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 40px rgba(64, 45, 33, 0.12);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(64, 45, 33, 0.1);
         }
         
         .flow-card.active {
             border-color: var(--chamois);
-            box-shadow: 0 15px 40px rgba(166, 128, 80, 0.2);
         }
         
         .flow-card.asociacion { border-left: 4px solid var(--chamois); }
         .flow-card.spa { border-left: 4px solid var(--info); }
         .flow-card.miembro { border-left: 4px solid var(--success); }
+        .flow-card.autonoma { border-left: 4px solid var(--warning); }
         
         .card-header {
             display: flex;
             align-items: flex-start;
-            gap: 1rem;
-            margin-bottom: 1rem;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
         }
         
         .card-icon {
-            width: 48px;
-            height: 48px;
-            border-radius: 12px;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -182,88 +260,658 @@
         .card-icon.asociacion { background: rgba(166, 128, 80, 0.15); color: var(--chamois); }
         .card-icon.spa { background: rgba(107, 140, 174, 0.15); color: var(--info); }
         .card-icon.miembro { background: rgba(93, 138, 102, 0.15); color: var(--success); }
+        .card-icon.autonoma { background: rgba(196, 149, 90, 0.15); color: var(--warning); }
         
         .card-icon svg {
-            width: 24px;
-            height: 24px;
+            width: 20px;
+            height: 20px;
         }
         
         .card-title-group {
             flex: 1;
+            min-width: 0;
         }
         
         .card-step {
-            font-size: 0.7rem;
+            font-size: 0.65rem;
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.1em;
             color: rgba(64, 45, 33, 0.5);
-            margin-bottom: 0.25rem;
         }
         
         .card-title {
             font-family: var(--font-display);
-            font-size: 1.1rem;
+            font-size: 0.95rem;
             font-weight: 600;
+            line-height: 1.3;
         }
         
         .card-description {
-            font-size: 0.9rem;
+            font-size: 0.8rem;
             color: rgba(64, 45, 33, 0.7);
-            line-height: 1.6;
-            margin-bottom: 1rem;
+            line-height: 1.5;
+            margin-bottom: 0.75rem;
         }
         
         .card-tags {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.5rem;
+            gap: 0.35rem;
         }
         
         .card-tag {
-            font-size: 0.7rem;
+            font-size: 0.6rem;
             font-weight: 500;
-            padding: 0.3rem 0.6rem;
+            padding: 0.2rem 0.45rem;
             border-radius: 50px;
             background: var(--arena);
             color: var(--french-toast);
         }
         
-        .card-tag.legal {
-            background: rgba(93, 138, 102, 0.15);
-            color: var(--success);
+        .card-tag.legal { background: rgba(93, 138, 102, 0.15); color: var(--success); }
+        .card-tag.important { background: rgba(166, 128, 80, 0.2); color: var(--chamois); }
+        .card-tag.safe { background: rgba(93, 138, 102, 0.2); color: var(--success); }
+        
+        /* Kit Highlight Box */
+        .kit-highlight {
+            background: linear-gradient(135deg, rgba(93, 138, 102, 0.1), rgba(93, 138, 102, 0.05));
+            border: 2px solid var(--success);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
         }
         
-        .card-tag.important {
-            background: rgba(166, 128, 80, 0.2);
+        .kit-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .kit-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--success);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        
+        .kit-icon svg {
+            width: 30px;
+            height: 30px;
+        }
+        
+        .kit-title {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .kit-subtitle {
+            font-size: 0.85rem;
+            color: rgba(64, 45, 33, 0.7);
+        }
+        
+        .kit-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .kit-step {
+            background: white;
+            border-radius: 12px;
+            padding: 1.25rem;
+            text-align: center;
+        }
+        
+        .kit-step-number {
+            width: 32px;
+            height: 32px;
+            background: var(--success);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin: 0 auto 0.75rem;
+        }
+        
+        .kit-step h4 {
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.35rem;
+        }
+        
+        .kit-step p {
+            font-size: 0.8rem;
+            color: rgba(64, 45, 33, 0.7);
+        }
+        
+        .kit-contents {
+            background: white;
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-top: 1.5rem;
+        }
+        
+        .kit-contents h4 {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--success);
+            margin-bottom: 0.75rem;
+        }
+        
+        .kit-contents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 0.75rem;
+        }
+        
+        .kit-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+        }
+        
+        .kit-item svg {
+            width: 16px;
+            height: 16px;
+            color: var(--success);
+            flex-shrink: 0;
+        }
+        
+        .kit-legal-note {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: rgba(93, 138, 102, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+        
+        .kit-legal-note svg {
+            width: 20px;
+            height: 20px;
+            color: var(--success);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        
+        .kit-legal-note p {
+            font-size: 0.85rem;
+            color: var(--french-toast);
+            line-height: 1.5;
+        }
+        
+        /* Pool Comunitario Section */
+        .pool-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .pool-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .pool-header h3 {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .pool-header p {
+            font-size: 0.9rem;
+            color: rgba(64, 45, 33, 0.7);
+        }
+        
+        .pool-diagram {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+        
+        .pool-member {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .pool-avatar {
+            width: 50px;
+            height: 50px;
+            background: var(--arena);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: var(--french-toast);
+        }
+        
+        .pool-label {
+            font-size: 0.75rem;
+            color: rgba(64, 45, 33, 0.6);
+        }
+        
+        .pool-arrow {
             color: var(--chamois);
+        }
+        
+        .pool-arrow svg {
+            width: 24px;
+            height: 24px;
+        }
+        
+        .pool-center {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--chamois), var(--arena));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            color: white;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(166, 128, 80, 0.3);
+        }
+        
+        .pool-center span {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            opacity: 0.9;
+        }
+        
+        .pool-center strong {
+            font-family: var(--font-display);
+            font-size: 0.9rem;
+        }
+        
+        .pool-explanation {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        
+        .pool-point {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 1rem;
+            background: var(--marfil);
+            border-radius: 10px;
+        }
+        
+        .pool-point-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--chamois);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            flex-shrink: 0;
+        }
+        
+        .pool-point-icon svg {
+            width: 16px;
+            height: 16px;
+        }
+        
+        .pool-point h4 {
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        
+        .pool-point p {
+            font-size: 0.8rem;
+            color: rgba(64, 45, 33, 0.7);
         }
         
         /* Arrow connectors */
         .arrow-down {
             display: flex;
             justify-content: center;
-            padding: 1rem 0;
+            padding: 0.75rem 0;
         }
         
         .arrow-down svg {
-            width: 32px;
-            height: 32px;
+            width: 24px;
+            height: 24px;
             color: var(--arena);
-            animation: bounce 2s infinite;
         }
         
-        @keyframes bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(5px); }
+        /* Split paths */
+        .split-section {
+            margin: 2rem 0;
+        }
+        
+        .split-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .split-header h3 {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            margin-bottom: 0.35rem;
+        }
+        
+        .split-header p {
+            font-size: 0.85rem;
+            color: rgba(64, 45, 33, 0.6);
+        }
+        
+        .split-container {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 1.25rem;
+            align-items: stretch;
+        }
+        
+        .path-column {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem;
+        }
+        
+        .path-column.contextual {
+            border: 2px solid var(--chamois);
+        }
+        
+        .path-column.autonoma {
+            border: 2px solid var(--warning);
+        }
+        
+        .path-header {
+            text-align: center;
+            margin-bottom: 1.25rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--arena);
+        }
+        
+        .path-badge {
+            display: inline-block;
+            padding: 0.35rem 0.75rem;
+            border-radius: 50px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+        }
+        
+        .path-badge.contextual {
+            background: rgba(166, 128, 80, 0.15);
+            color: var(--chamois);
+        }
+        
+        .path-badge.autonoma {
+            background: rgba(196, 149, 90, 0.15);
+            color: #8B6914;
+        }
+        
+        .path-header h4 {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .path-header p {
+            font-size: 0.75rem;
+            color: rgba(64, 45, 33, 0.6);
+        }
+        
+        .path-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        
+        .path-step {
+            padding: 0.75rem;
+            background: var(--marfil);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .path-step:hover {
+            background: var(--arena);
+        }
+        
+        .path-step h5 {
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        
+        .path-step p {
+            font-size: 0.75rem;
+            color: rgba(64, 45, 33, 0.7);
+        }
+        
+        .path-divider {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 0;
+        }
+        
+        .divider-line {
+            width: 2px;
+            flex: 1;
+            background: var(--arena);
+            min-height: 30px;
+        }
+        
+        .divider-or {
+            background: var(--arena);
+            color: var(--french-toast);
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.4rem 0.75rem;
+            border-radius: 50px;
+            margin: 0.75rem 0;
+        }
+        
+        /* Defense Summary */
+        .defense-section {
+            background: var(--french-toast);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-top: 2rem;
+            color: var(--marfil);
+        }
+        
+        .defense-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .defense-header h3 {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            margin-bottom: 0.35rem;
+        }
+        
+        .defense-header p {
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+        
+        .defense-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        
+        .defense-item {
+            background: rgba(247, 246, 242, 0.1);
+            border-radius: 12px;
+            padding: 1.25rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+        
+        .defense-item-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--chamois);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .defense-item-icon svg {
+            width: 18px;
+            height: 18px;
+            color: white;
+        }
+        
+        .defense-item h4 {
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        
+        .defense-item p {
+            font-size: 0.75rem;
+            opacity: 0.7;
+        }
+        
+        /* Entities Diagram */
+        .entities-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .entities-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .entities-header h3 {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+        }
+        
+        .entities-grid {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 1.5rem;
+            align-items: center;
+        }
+        
+        .entity-box {
+            padding: 1.5rem;
+            border-radius: 16px;
+        }
+        
+        .entity-box.asociacion {
+            background: rgba(166, 128, 80, 0.1);
+            border: 2px solid var(--chamois);
+        }
+        
+        .entity-box.spa {
+            background: rgba(107, 140, 174, 0.1);
+            border: 2px solid var(--info);
+        }
+        
+        .entity-box h4 {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+            text-align: center;
+        }
+        
+        .entity-box .subtitle {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: rgba(64, 45, 33, 0.5);
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        
+        .entity-list {
+            list-style: none;
+            font-size: 0.8rem;
+        }
+        
+        .entity-list li {
+            padding: 0.35rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .entity-list li svg {
+            width: 14px;
+            height: 14px;
+            flex-shrink: 0;
+        }
+        
+        .entity-list li.yes svg { color: var(--success); }
+        .entity-list li.no svg { color: #c0392b; }
+        
+        .entities-connector {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .entities-connector svg {
+            width: 30px;
+            color: var(--arena);
+        }
+        
+        .entities-connector span {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: rgba(64, 45, 33, 0.5);
+            text-align: center;
+            max-width: 80px;
         }
         
         /* Detail Panel */
         .detail-panel {
             position: fixed;
             top: 0;
-            right: -450px;
-            width: 450px;
+            right: -500px;
+            width: 500px;
+            max-width: 100%;
             height: 100vh;
             background: white;
             box-shadow: -10px 0 40px rgba(64, 45, 33, 0.15);
@@ -310,7 +958,7 @@
         }
         
         .detail-phase {
-            font-size: 0.75rem;
+            font-size: 0.7rem;
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.1em;
@@ -320,54 +968,47 @@
         
         .detail-title {
             font-family: var(--font-display);
-            font-size: 1.5rem;
-            margin-bottom: 0.5rem;
+            font-size: 1.4rem;
+            margin-bottom: 0.75rem;
         }
         
         .detail-entity {
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             padding: 0.4rem 0.8rem;
             border-radius: 50px;
         }
         
-        .detail-entity.asociacion {
-            background: rgba(166, 128, 80, 0.15);
-            color: var(--chamois);
-        }
-        
-        .detail-entity.spa {
-            background: rgba(107, 140, 174, 0.15);
-            color: var(--info);
-        }
+        .detail-entity.asociacion { background: rgba(166, 128, 80, 0.15); color: var(--chamois); }
+        .detail-entity.spa { background: rgba(107, 140, 174, 0.15); color: var(--info); }
+        .detail-entity.miembro { background: rgba(93, 138, 102, 0.15); color: var(--success); }
+        .detail-entity.autonoma { background: rgba(196, 149, 90, 0.15); color: #8B6914; }
         
         .detail-body h4 {
-            font-family: var(--font-body);
             font-size: 0.9rem;
             font-weight: 600;
             margin-bottom: 0.75rem;
-            color: var(--french-toast);
         }
         
         .detail-body p {
             font-size: 0.9rem;
             color: rgba(64, 45, 33, 0.8);
             line-height: 1.7;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.25rem;
         }
         
         .detail-list {
             list-style: none;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.25rem;
         }
         
         .detail-list li {
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             color: rgba(64, 45, 33, 0.8);
             padding: 0.5rem 0;
-            padding-left: 1.5rem;
+            padding-left: 1.25rem;
             position: relative;
             border-bottom: 1px solid rgba(219, 196, 168, 0.5);
         }
@@ -389,17 +1030,25 @@
             border-left: 3px solid var(--chamois);
             padding: 1rem;
             border-radius: 0 8px 8px 0;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.25rem;
+        }
+        
+        .detail-warning.success {
+            background: rgba(93, 138, 102, 0.1);
+            border-left-color: var(--success);
         }
         
         .detail-warning p {
             font-size: 0.85rem;
             margin: 0;
-            color: var(--french-toast);
         }
         
         .detail-warning strong {
             color: var(--chamois);
+        }
+        
+        .detail-warning.success strong {
+            color: var(--success);
         }
         
         /* Overlay */
@@ -418,111 +1067,30 @@
             visibility: visible;
         }
         
-        /* Diagram Section */
-        .diagram-section {
-            margin-top: 3rem;
-            padding: 2rem;
-            background: white;
-            border-radius: 20px;
-        }
-        
-        .diagram-title {
-            font-family: var(--font-display);
-            font-size: 1.3rem;
-            text-align: center;
-            margin-bottom: 2rem;
-        }
-        
-        .entities-diagram {
-            display: grid;
-            grid-template-columns: 1fr auto 1fr;
-            gap: 2rem;
-            align-items: center;
-        }
-        
-        .entity-box {
-            padding: 2rem;
-            border-radius: 16px;
-            text-align: center;
-        }
-        
-        .entity-box.asociacion-box {
-            background: linear-gradient(135deg, rgba(166, 128, 80, 0.1), rgba(166, 128, 80, 0.05));
-            border: 2px solid var(--chamois);
-        }
-        
-        .entity-box.spa-box {
-            background: linear-gradient(135deg, rgba(107, 140, 174, 0.1), rgba(107, 140, 174, 0.05));
-            border: 2px solid var(--info);
-        }
-        
-        .entity-box h3 {
-            font-family: var(--font-display);
-            font-size: 1.1rem;
-            margin-bottom: 0.5rem;
-        }
-        
-        .entity-box .subtitle {
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: rgba(64, 45, 33, 0.5);
-            margin-bottom: 1rem;
-        }
-        
-        .entity-list {
-            text-align: left;
-            font-size: 0.85rem;
-            color: rgba(64, 45, 33, 0.8);
-        }
-        
-        .entity-list li {
-            padding: 0.3rem 0;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-        
-        .entity-list li svg {
-            width: 14px;
-            height: 14px;
-            flex-shrink: 0;
-        }
-        
-        .entity-list li.yes svg { color: var(--success); }
-        .entity-list li.no svg { color: #c0392b; }
-        
-        .connection-arrows {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 1rem;
-        }
-        
-        .connection-label {
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: rgba(64, 45, 33, 0.5);
-            text-align: center;
-            max-width: 120px;
-        }
-        
-        .connection-arrows svg {
-            width: 40px;
-            height: 24px;
-            color: var(--arena);
-        }
-        
         /* Responsive */
         @media (max-width: 1024px) {
-            .entities-diagram {
+            .split-container {
                 grid-template-columns: 1fr;
             }
             
-            .connection-arrows {
+            .path-divider {
                 flex-direction: row;
-                transform: rotate(90deg);
+                padding: 1rem 0;
+            }
+            
+            .divider-line {
+                width: auto;
+                height: 2px;
+                flex: 1;
+                min-height: auto;
+            }
+            
+            .entities-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .entities-connector {
+                flex-direction: row;
             }
         }
         
@@ -536,18 +1104,8 @@
                 right: -100%;
             }
             
-            .legend {
-                gap: 1rem;
-            }
-            
-            .phase-header {
-                flex-wrap: wrap;
-            }
-            
-            .phase-subtitle {
-                width: 100%;
-                margin-left: 0;
-                margin-top: 0.5rem;
+            .timeline-bar {
+                flex-direction: column;
             }
         }
     </style>
@@ -556,415 +1114,690 @@
     <div class="container">
         <!-- Header -->
         <header class="header">
-            <h1>Flujo de Ingreso & Aprovisionamiento</h1>
-            <p>Proceso completo desde la solicitud hasta la participación en prácticas internas</p>
+            <h1>Flujo Definitivo C&D</h1>
+            <p>Proceso de ingreso & aprovisionamiento con participación remota</p>
+            <div class="header-badge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                    <polyline points="22 4 12 14.01 9 11.01"/>
+                </svg>
+                5-7 días hasta primera práctica
+            </div>
         </header>
+        
+        <!-- Timeline Bar -->
+        <div class="timeline-bar">
+            <span class="timeline-title">Línea de tiempo</span>
+            <div class="timeline-days">
+                <div class="timeline-day complete">1</div>
+                <div class="timeline-connector complete"></div>
+                <div class="timeline-day complete">2</div>
+                <div class="timeline-connector complete"></div>
+                <div class="timeline-day complete">3</div>
+                <div class="timeline-connector complete"></div>
+                <div class="timeline-day complete">4</div>
+                <div class="timeline-connector complete"></div>
+                <div class="timeline-day complete">5</div>
+                <div class="timeline-connector"></div>
+                <div class="timeline-day">6</div>
+                <div class="timeline-connector"></div>
+                <div class="timeline-day">7</div>
+            </div>
+        </div>
         
         <!-- Legend -->
         <div class="legend">
             <div class="legend-item">
                 <div class="legend-color asociacion"></div>
-                <span>Asociación C&D (sin fines de lucro)</span>
+                <span>Asociación C&D</span>
             </div>
             <div class="legend-item">
                 <div class="legend-color spa"></div>
-                <span>C&D Wellness SpA (comercial)</span>
+                <span>SpA (comercial)</span>
             </div>
             <div class="legend-item">
                 <div class="legend-color miembro"></div>
-                <span>Acciones del Miembro</span>
+                <span>Miembro</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color autonoma"></div>
+                <span>Práctica Autónoma</span>
             </div>
         </div>
         
-        <!-- Flow Container -->
-        <div class="flow-container">
-            
-            <!-- FASE 1: Ingreso -->
-            <section class="phase-section">
-                <div class="phase-header">
-                    <div class="phase-number">1</div>
-                    <h2 class="phase-title">Proceso de Ingreso</h2>
-                    <span class="phase-subtitle">Convertirse en Dromedario</span>
+        <!-- FASE 1: Día 1 -->
+        <section class="phase-section">
+            <div class="phase-header">
+                <div class="phase-number">1</div>
+                <div class="phase-info">
+                    <h2 class="phase-title">Ingreso Express</h2>
+                    <span class="phase-timing">Día 1 — Todo en una sesión</span>
                 </div>
-                
-                <div class="flow-grid">
-                    <div class="flow-card miembro" data-step="1-1">
-                        <div class="card-header">
-                            <div class="card-icon miembro">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-                                    <circle cx="8.5" cy="7" r="4"/>
-                                    <line x1="20" y1="8" x2="20" y2="14"/>
-                                    <line x1="23" y1="11" x2="17" y2="11"/>
-                                </svg>
-                            </div>
-                            <div class="card-title-group">
-                                <p class="card-step">Paso 1.1</p>
-                                <h3 class="card-title">Solicitud de Ingreso</h3>
-                            </div>
-                        </div>
-                        <p class="card-description">
-                            El interesado completa formulario con motivaciones, expectativas & compromiso con los valores de la asociación.
-                        </p>
-                        <div class="card-tags">
-                            <span class="card-tag">Formulario online</span>
-                            <span class="card-tag">Sin costo</span>
-                        </div>
-                    </div>
-                    
-                    <div class="flow-card asociacion" data-step="1-2">
-                        <div class="card-header">
-                            <div class="card-icon asociacion">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-                                    <circle cx="9" cy="7" r="4"/>
-                                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-                                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-                                </svg>
-                            </div>
-                            <div class="card-title-group">
-                                <p class="card-step">Paso 1.2</p>
-                                <h3 class="card-title">Entrevista con Camellos</h3>
-                            </div>
-                        </div>
-                        <p class="card-description">
-                            Conversación con facilitadores (Camellos) para evaluar idoneidad, resolver dudas & establecer expectativas.
-                        </p>
-                        <div class="card-tags">
-                            <span class="card-tag">Presencial o virtual</span>
-                            <span class="card-tag important">Evaluación</span>
-                        </div>
-                    </div>
-                    
-                    <div class="flow-card spa" data-step="1-3">
-                        <div class="card-header">
-                            <div class="card-icon spa">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
-                                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
-                                </svg>
-                            </div>
-                            <div class="card-title-group">
-                                <p class="card-step">Paso 1.3</p>
-                                <h3 class="card-title">Taller de Reducción de Riesgos</h3>
-                            </div>
-                        </div>
-                        <p class="card-description">
-                            Formación obligatoria sobre uso consciente, interacciones & protocolos. Servicio educativo de la SpA.
-                        </p>
-                        <div class="card-tags">
-                            <span class="card-tag">Facturado por SpA</span>
-                            <span class="card-tag important">Obligatorio</span>
-                        </div>
-                    </div>
-                    
-                    <div class="flow-card asociacion" data-step="1-4">
-                        <div class="card-header">
-                            <div class="card-icon asociacion">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                                    <polyline points="14 2 14 8 20 8"/>
-                                    <line x1="16" y1="13" x2="8" y2="13"/>
-                                    <line x1="16" y1="17" x2="8" y2="17"/>
-                                </svg>
-                            </div>
-                            <div class="card-title-group">
-                                <p class="card-step">Paso 1.4</p>
-                                <h3 class="card-title">Firma de Estatutos</h3>
-                            </div>
-                        </div>
-                        <p class="card-description">
-                            Aceptación formal del reglamento interno, compromisos & derechos como miembro de la asociación.
-                        </p>
-                        <div class="card-tags">
-                            <span class="card-tag legal">Documento legal</span>
-                            <span class="card-tag">Vinculante</span>
-                        </div>
-                    </div>
-                </div>
-            </section>
-            
-            <div class="arrow-down">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M12 5v14M5 12l7 7 7-7"/>
-                </svg>
             </div>
             
-            <!-- FASE 2: Participación -->
-            <section class="phase-section">
-                <div class="phase-header">
-                    <div class="phase-number">2</div>
-                    <h2 class="phase-title">Participación Activa</h2>
-                    <span class="phase-subtitle">Prácticas internas exclusivas</span>
+            <div class="flow-grid">
+                <div class="flow-card miembro" data-step="1-1">
+                    <div class="card-header">
+                        <div class="card-icon miembro">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                <circle cx="8.5" cy="7" r="4"/>
+                                <line x1="20" y1="8" x2="20" y2="14"/>
+                                <line x1="23" y1="11" x2="17" y2="11"/>
+                            </svg>
+                        </div>
+                        <div class="card-title-group">
+                            <p class="card-step">9:00 - 9:30</p>
+                            <h3 class="card-title">Solicitud + Entrevista</h3>
+                        </div>
+                    </div>
+                    <p class="card-description">Formulario online + videollamada con facilitador para evaluar idoneidad.</p>
+                    <div class="card-tags">
+                        <span class="card-tag">30 min</span>
+                        <span class="card-tag">Online</span>
+                    </div>
                 </div>
                 
-                <div class="flow-grid">
-                    <div class="flow-card miembro" data-step="2-1">
-                        <div class="card-header">
-                            <div class="card-icon miembro">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-                                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-                                </svg>
-                            </div>
-                            <div class="card-title-group">
-                                <p class="card-step">Paso 2.1</p>
-                                <h3 class="card-title">Acceso al Portal de Miembros</h3>
-                            </div>
+                <div class="flow-card spa" data-step="1-2">
+                    <div class="card-header">
+                        <div class="card-icon spa">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                            </svg>
                         </div>
-                        <p class="card-description">
-                            Credenciales de acceso al portal exclusivo con calendario, recursos & coordinación de prácticas.
-                        </p>
-                        <div class="card-tags">
-                            <span class="card-tag">Solo miembros</span>
-                            <span class="card-tag">Portal privado</span>
+                        <div class="card-title-group">
+                            <p class="card-step">10:00 - 14:00</p>
+                            <h3 class="card-title">Taller Reducción de Riesgos</h3>
                         </div>
                     </div>
-                    
-                    <div class="flow-card asociacion" data-step="2-2">
-                        <div class="card-header">
-                            <div class="card-icon asociacion">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <circle cx="12" cy="12" r="10"/>
-                                    <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
-                                    <line x1="9" y1="9" x2="9.01" y2="9"/>
-                                    <line x1="15" y1="9" x2="15.01" y2="9"/>
-                                </svg>
-                            </div>
-                            <div class="card-title-group">
-                                <p class="card-step">Paso 2.2</p>
-                                <h3 class="card-title">Círculos de Práctica</h3>
-                            </div>
-                        </div>
-                        <p class="card-description">
-                            Encuentros comunitarios para compartir experiencias, integración & aprendizaje colectivo.
-                        </p>
-                        <div class="card-tags">
-                            <span class="card-tag">Actividad interna</span>
-                            <span class="card-tag">Sin costo</span>
-                        </div>
-                    </div>
-                    
-                    <div class="flow-card asociacion" data-step="2-3">
-                        <div class="card-header">
-                            <div class="card-icon asociacion">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/>
-                                </svg>
-                            </div>
-                            <div class="card-title-group">
-                                <p class="card-step">Paso 2.3</p>
-                                <h3 class="card-title">Autocultivo Comunitario</h3>
-                            </div>
-                        </div>
-                        <p class="card-description">
-                            Participación en prácticas de cultivo colectivo. El resultado es de uso exclusivo de los socios participantes.
-                        </p>
-                        <div class="card-tags">
-                            <span class="card-tag legal">No comercial</span>
-                            <span class="card-tag important">Uso interno</span>
-                        </div>
+                    <p class="card-description">Formación intensiva sobre uso consciente. Facturado por SpA.</p>
+                    <div class="card-tags">
+                        <span class="card-tag">4 hrs</span>
+                        <span class="card-tag important">Obligatorio</span>
                     </div>
                 </div>
-            </section>
-            
-            <div class="arrow-down">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M12 5v14M5 12l7 7 7-7"/>
-                </svg>
+                
+                <div class="flow-card asociacion" data-step="1-3">
+                    <div class="card-header">
+                        <div class="card-icon asociacion">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14 2 14 8 20 8"/>
+                                <line x1="16" y1="13" x2="8" y2="13"/>
+                                <line x1="16" y1="17" x2="8" y2="17"/>
+                            </svg>
+                        </div>
+                        <div class="card-title-group">
+                            <p class="card-step">14:30</p>
+                            <h3 class="card-title">Firma de Estatutos</h3>
+                        </div>
+                    </div>
+                    <p class="card-description">Aceptación formal del reglamento. Ya es miembro oficial.</p>
+                    <div class="card-tags">
+                        <span class="card-tag legal">Vinculante</span>
+                        <span class="card-tag">Digital</span>
+                    </div>
+                </div>
+                
+                <div class="flow-card asociacion" data-step="1-4">
+                    <div class="card-header">
+                        <div class="card-icon asociacion">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="1" y="3" width="15" height="13"/>
+                                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+                                <circle cx="5.5" cy="18.5" r="2.5"/>
+                                <circle cx="18.5" cy="18.5" r="2.5"/>
+                            </svg>
+                        </div>
+                        <div class="card-title-group">
+                            <p class="card-step">15:00</p>
+                            <h3 class="card-title">Envío de Kit de Participación</h3>
+                        </div>
+                    </div>
+                    <p class="card-description">Se despacha kit de sustrato para participación remota.</p>
+                    <div class="card-tags">
+                        <span class="card-tag safe">100% legal</span>
+                        <span class="card-tag">Despacho mismo día</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <div class="arrow-down">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 5v14M5 12l7 7 7-7"/>
+            </svg>
+        </div>
+        
+        <!-- Kit Highlight -->
+        <div class="kit-highlight">
+            <div class="kit-header">
+                <div class="kit-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                        <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                        <line x1="12" y1="22.08" x2="12" y2="12"/>
+                    </svg>
+                </div>
+                <div>
+                    <h3 class="kit-title">Kit de Participación Remota</h3>
+                    <p class="kit-subtitle">Participación real en el proceso de cultivo — 100% materiales legales</p>
+                </div>
             </div>
             
-            <!-- FASE 3: Aprovisionamiento -->
-            <section class="phase-section">
-                <div class="phase-header">
-                    <div class="phase-number">3</div>
+            <div class="kit-grid">
+                <div class="kit-step">
+                    <div class="kit-step-number">1</div>
+                    <h4>Recibe el kit</h4>
+                    <p>Bolsas separadas de fibra de coco y vermiculita</p>
+                </div>
+                <div class="kit-step">
+                    <div class="kit-step-number">2</div>
+                    <h4>Hidrata la fibra</h4>
+                    <p>Agrega agua según instrucciones</p>
+                </div>
+                <div class="kit-step">
+                    <div class="kit-step-number">3</div>
+                    <h4>Mezcla</h4>
+                    <p>Combina fibra hidratada con vermiculita</p>
+                </div>
+                <div class="kit-step">
+                    <div class="kit-step-number">4</div>
+                    <h4>Documenta</h4>
+                    <p>Foto del proceso</p>
+                </div>
+                <div class="kit-step">
+                    <div class="kit-step-number">5</div>
+                    <h4>Envía de vuelta</h4>
+                    <p>Sustrato listo para usar</p>
+                </div>
+            </div>
+            
+            <div class="kit-contents">
+                <h4>Contenido del kit</h4>
+                <div class="kit-contents-grid">
+                    <div class="kit-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                        <span>Fibra de coco (650g)</span>
+                    </div>
+                    <div class="kit-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                        <span>Vermiculita (300g)</span>
+                    </div>
+                    <div class="kit-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                        <span>Instrucciones de mezcla</span>
+                    </div>
+                    <div class="kit-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                        <span>Bolsa de devolución</span>
+                    </div>
+                    <div class="kit-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                        <span>Código de lote</span>
+                    </div>
+                    <div class="kit-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                        <span>Guía de fotos</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="kit-legal-note">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+                <p><strong>Si interceptan el envío</strong> (ida o vuelta): Es fibra de coco y vermiculita. Se vende en cualquier vivero. No hay ninguna pregunta que hacer. Cero exposición legal.</p>
+            </div>
+        </div>
+        
+        <!-- FASE 2: Días 2-3 -->
+        <section class="phase-section">
+            <div class="phase-header">
+                <div class="phase-number">2</div>
+                <div class="phase-info">
+                    <h2 class="phase-title">Participación Remota</h2>
+                    <span class="phase-timing">Días 2-3 — En casa del miembro</span>
+                </div>
+            </div>
+            
+            <div class="flow-grid">
+                <div class="flow-card miembro" data-step="2-1">
+                    <div class="card-header">
+                        <div class="card-icon miembro">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="1" y="3" width="15" height="13"/>
+                                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+                                <circle cx="5.5" cy="18.5" r="2.5"/>
+                                <circle cx="18.5" cy="18.5" r="2.5"/>
+                            </svg>
+                        </div>
+                        <div class="card-title-group">
+                            <p class="card-step">Día 2</p>
+                            <h3 class="card-title">Recibe Kit</h3>
+                        </div>
+                    </div>
+                    <p class="card-description">El miembro recibe el kit en su domicilio.</p>
+                    <div class="card-tags">
+                        <span class="card-tag">Despacho 24hrs</span>
+                    </div>
+                </div>
+                
+                <div class="flow-card miembro" data-step="2-2">
+                    <div class="card-header">
+                        <div class="card-icon miembro">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                            </svg>
+                        </div>
+                        <div class="card-title-group">
+                            <p class="card-step">Día 2-3</p>
+                            <h3 class="card-title">Prepara Sustrato</h3>
+                        </div>
+                    </div>
+                    <p class="card-description">Hidrata fibra de coco + mezcla con vermiculita. 30 minutos de trabajo.</p>
+                    <div class="card-tags">
+                        <span class="card-tag safe">100% legal</span>
+                        <span class="card-tag">30 min</span>
+                    </div>
+                </div>
+                
+                <div class="flow-card miembro" data-step="2-3">
+                    <div class="card-header">
+                        <div class="card-icon miembro">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                                <circle cx="12" cy="13" r="4"/>
+                            </svg>
+                        </div>
+                        <div class="card-title-group">
+                            <p class="card-step">Día 2-3</p>
+                            <h3 class="card-title">Documenta</h3>
+                        </div>
+                    </div>
+                    <p class="card-description">Foto del proceso como evidencia de participación real.</p>
+                    <div class="card-tags">
+                        <span class="card-tag legal">Evidencia</span>
+                    </div>
+                </div>
+                
+                <div class="flow-card miembro" data-step="2-4">
+                    <div class="card-header">
+                        <div class="card-icon miembro">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="22" y1="2" x2="11" y2="13"/>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                            </svg>
+                        </div>
+                        <div class="card-title-group">
+                            <p class="card-step">Día 3</p>
+                            <h3 class="card-title">Envía de Vuelta</h3>
+                        </div>
+                    </div>
+                    <p class="card-description">Despacha el sustrato preparado a la asociación.</p>
+                    <div class="card-tags">
+                        <span class="card-tag safe">100% legal</span>
+                        <span class="card-tag important">Activa acceso</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <div class="arrow-down">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 5v14M5 12l7 7 7-7"/>
+            </svg>
+        </div>
+        
+        <!-- Pool Comunitario -->
+        <div class="pool-section">
+            <div class="pool-header">
+                <h3>Modelo de Pool Comunitario</h3>
+                <p>Todos aportan, todos acceden — nadie recibe "su" grano específico</p>
+            </div>
+            
+            <div class="pool-diagram">
+                <div class="pool-member">
+                    <div class="pool-avatar">A</div>
+                    <span class="pool-label">Aportó Ene</span>
+                </div>
+                <div class="pool-arrow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                        <polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                </div>
+                <div class="pool-center">
+                    <span>Pool</span>
+                    <strong>Comunitario</strong>
+                </div>
+                <div class="pool-arrow">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                        <polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                </div>
+                <div class="pool-member">
+                    <div class="pool-avatar">D</div>
+                    <span class="pool-label">Recibe hoy</span>
+                </div>
+            </div>
+            
+            <div class="pool-explanation">
+                <div class="pool-point">
+                    <div class="pool-point-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h4>Participación antes de acceso</h4>
+                        <p>Primero envías tu sustrato, después accedes al pool existente.</p>
+                    </div>
+                </div>
+                <div class="pool-point">
+                    <div class="pool-point-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h4>Tu aporte repone</h4>
+                        <p>Lo que recibes hoy viene de aportes anteriores. Tu aporte abastece a futuros miembros.</p>
+                    </div>
+                </div>
+                <div class="pool-point">
+                    <div class="pool-point-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h4>Sin espera de "tu" cosecha</h4>
+                        <p>No tienes que esperar que fructifique tu sustrato específico.</p>
+                    </div>
+                </div>
+                <div class="pool-point">
+                    <div class="pool-point-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h4>Lógica cooperativa</h4>
+                        <p>Como cooperativa agrícola: aportas trabajo, accedes a producción colectiva.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- FASE 3: Días 3-4 -->
+        <section class="phase-section">
+            <div class="phase-header">
+                <div class="phase-number">3</div>
+                <div class="phase-info">
+                    <h2 class="phase-title">Habilitación</h2>
+                    <span class="phase-timing">Días 3-4 — Confirmación y evaluación</span>
+                </div>
+            </div>
+            
+            <div class="flow-grid">
+                <div class="flow-card asociacion" data-step="3-1">
+                    <div class="card-header">
+                        <div class="card-icon asociacion">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                <polyline points="22 4 12 14.01 9 11.01"/>
+                            </svg>
+                        </div>
+                        <div class="card-title-group">
+                            <p class="card-step">Día 3</p>
+                            <h3 class="card-title">Confirmación de Envío</h3>
+                        </div>
+                    </div>
+                    <p class="card-description">Asociación confirma recepción o código de seguimiento activo.</p>
+                    <div class="card-tags">
+                        <span class="card-tag important">Activa acceso al pool</span>
+                    </div>
+                </div>
+                
+                <div class="flow-card asociacion" data-step="3-2">
+                    <div class="card-header">
+                        <div class="card-icon asociacion">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                <circle cx="8.5" cy="7" r="4"/>
+                                <polyline points="17 11 19 13 23 9"/>
+                            </svg>
+                        </div>
+                        <div class="card-title-group">
+                            <p class="card-step">Día 4</p>
+                            <h3 class="card-title">Evaluación Individual</h3>
+                        </div>
+                    </div>
+                    <p class="card-description">Facilitador revisa perfil, receta médica (si aplica) y determina modalidad.</p>
+                    <div class="card-tags">
+                        <span class="card-tag">Personalizado</span>
+                        <span class="card-tag legal">No automático</span>
+                    </div>
+                </div>
+                
+                <div class="flow-card miembro" data-step="3-3">
+                    <div class="card-header">
+                        <div class="card-icon miembro">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                            </svg>
+                        </div>
+                        <div class="card-title-group">
+                            <p class="card-step">Día 4</p>
+                            <h3 class="card-title">Acceso al Portal</h3>
+                        </div>
+                    </div>
+                    <p class="card-description">Credenciales de acceso al portal exclusivo de miembros.</p>
+                    <div class="card-tags">
+                        <span class="card-tag">Solo miembros</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <div class="arrow-down">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 5v14M5 12l7 7 7-7"/>
+            </svg>
+        </div>
+        
+        <!-- FASE 4: Dos Vías -->
+        <section class="split-section">
+            <div class="phase-header">
+                <div class="phase-number">4</div>
+                <div class="phase-info">
                     <h2 class="phase-title">Aprovisionamiento</h2>
-                    <span class="phase-subtitle">Acceso contextualizado a prácticas</span>
+                    <span class="phase-timing">Días 5-7 — Dos modalidades</span>
                 </div>
-                
-                <div class="flow-grid">
-                    <div class="flow-card miembro" data-step="3-1">
-                        <div class="card-header">
-                            <div class="card-icon miembro">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                                    <polyline points="17 8 12 3 7 8"/>
-                                    <line x1="12" y1="3" x2="12" y2="15"/>
-                                </svg>
-                            </div>
-                            <div class="card-title-group">
-                                <p class="card-step">Paso 3.1</p>
-                                <h3 class="card-title">Solicitud de Participación</h3>
-                            </div>
-                        </div>
-                        <p class="card-description">
-                            El Dromedario solicita participar en una práctica específica a través del portal interno.
-                        </p>
-                        <div class="card-tags">
-                            <span class="card-tag">Portal interno</span>
-                            <span class="card-tag">Registro documentado</span>
-                        </div>
-                    </div>
-                    
-                    <div class="flow-card asociacion" data-step="3-2">
-                        <div class="card-header">
-                            <div class="card-icon asociacion">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-                                    <polyline points="22 4 12 14.01 9 11.01"/>
-                                </svg>
-                            </div>
-                            <div class="card-title-group">
-                                <p class="card-step">Paso 3.2</p>
-                                <h3 class="card-title">Evaluación por Facilitador</h3>
-                            </div>
-                        </div>
-                        <p class="card-description">
-                            Un Camello evalúa la solicitud considerando el proceso personal del miembro & el contexto apropiado.
-                        </p>
-                        <div class="card-tags">
-                            <span class="card-tag important">Evaluación individual</span>
-                            <span class="card-tag">Documentado</span>
-                        </div>
-                    </div>
-                    
-                    <div class="flow-card asociacion" data-step="3-3">
-                        <div class="card-header">
-                            <div class="card-icon asociacion">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <circle cx="12" cy="12" r="10"/>
-                                    <path d="M12 6v6l4 2"/>
-                                </svg>
-                            </div>
-                            <div class="card-title-group">
-                                <p class="card-step">Paso 3.3</p>
-                                <h3 class="card-title">Asignación de Práctica</h3>
-                            </div>
-                        </div>
-                        <p class="card-description">
-                            Se agenda la participación en un contexto específico: círculo, sesión acompañada o práctica educativa.
-                        </p>
-                        <div class="card-tags">
-                            <span class="card-tag legal">Contexto definido</span>
-                            <span class="card-tag">Fecha & lugar</span>
-                        </div>
-                    </div>
-                    
-                    <div class="flow-card asociacion" data-step="3-4">
-                        <div class="card-header">
-                            <div class="card-icon asociacion">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-                                </svg>
-                            </div>
-                            <div class="card-title-group">
-                                <p class="card-step">Paso 3.4</p>
-                                <h3 class="card-title">Consumo Contextualizado</h3>
-                            </div>
-                        </div>
-                        <p class="card-description">
-                            La práctica ocurre en el contexto acordado, con acompañamiento de facilitadores. No hay "entrega" sino participación.
-                        </p>
-                        <div class="card-tags">
-                            <span class="card-tag legal">No es distribución</span>
-                            <span class="card-tag important">Práctica interna</span>
-                        </div>
-                    </div>
-                </div>
-            </section>
-            
-            <div class="arrow-down">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M12 5v14M5 12l7 7 7-7"/>
-                </svg>
             </div>
             
-            <!-- FASE 4: Integración -->
-            <section class="phase-section">
-                <div class="phase-header">
-                    <div class="phase-number">4</div>
-                    <h2 class="phase-title">Integración & Continuidad</h2>
-                    <span class="phase-subtitle">Cierre del ciclo</span>
+            <div class="split-header">
+                <h3>Selección de Modalidad</h3>
+                <p>Según evaluación y preferencia del miembro</p>
+            </div>
+            
+            <div class="split-container">
+                <!-- Vía A -->
+                <div class="path-column contextual">
+                    <div class="path-header">
+                        <span class="path-badge contextual">Vía A</span>
+                        <h4>Práctica Acompañada</h4>
+                        <p>Consumo in situ con facilitadores</p>
+                    </div>
+                    
+                    <div class="path-steps">
+                        <div class="path-step" data-step="4a-1">
+                            <h5>Asignación de contexto</h5>
+                            <p>Círculo grupal, sesión individual o retiro.</p>
+                        </div>
+                        <div class="path-step" data-step="4a-2">
+                            <h5>Práctica in situ</h5>
+                            <p>Experiencia en espacio de la asociación.</p>
+                        </div>
+                        <div class="path-step" data-step="4a-3">
+                            <h5>Integración inmediata</h5>
+                            <p>Cierre con facilitadores el mismo día.</p>
+                        </div>
+                    </div>
                 </div>
                 
-                <div class="flow-grid">
-                    <div class="flow-card asociacion" data-step="4-1">
-                        <div class="card-header">
-                            <div class="card-icon asociacion">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-                                </svg>
-                            </div>
-                            <div class="card-title-group">
-                                <p class="card-step">Paso 4.1</p>
-                                <h3 class="card-title">Sesión de Integración</h3>
-                            </div>
-                        </div>
-                        <p class="card-description">
-                            Espacio de reflexión post-práctica con facilitadores para procesar la experiencia & extraer aprendizajes.
-                        </p>
-                        <div class="card-tags">
-                            <span class="card-tag">Acompañamiento</span>
-                            <span class="card-tag">Opcional</span>
-                        </div>
+                <!-- Divider -->
+                <div class="path-divider">
+                    <div class="divider-line"></div>
+                    <span class="divider-or">O</span>
+                    <div class="divider-line"></div>
+                </div>
+                
+                <!-- Vía B -->
+                <div class="path-column autonoma">
+                    <div class="path-header">
+                        <span class="path-badge autonoma">Vía B</span>
+                        <h4>Práctica Autónoma</h4>
+                        <p>Material facilitado para uso personal</p>
                     </div>
                     
-                    <div class="flow-card asociacion" data-step="4-2">
-                        <div class="card-header">
-                            <div class="card-icon asociacion">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                                    <polyline points="14 2 14 8 20 8"/>
-                                    <line x1="12" y1="18" x2="12" y2="12"/>
-                                    <line x1="9" y1="15" x2="15" y2="15"/>
-                                </svg>
-                            </div>
-                            <div class="card-title-group">
-                                <p class="card-step">Paso 4.2</p>
-                                <h3 class="card-title">Registro & Documentación</h3>
-                            </div>
+                    <div class="path-steps">
+                        <div class="path-step" data-step="4b-1">
+                            <h5>Asignación de porción</h5>
+                            <p>Del pool comunitario, según proceso personal.</p>
                         </div>
-                        <p class="card-description">
-                            Se documenta la participación del miembro para trazabilidad interna. Sin datos personales sensibles externos.
-                        </p>
-                        <div class="card-tags">
-                            <span class="card-tag legal">Trazabilidad</span>
-                            <span class="card-tag">Confidencial</span>
+                        <div class="path-step" data-step="4b-2">
+                            <h5>Compromiso de reporte</h5>
+                            <p>Firma acuerdo de reportar experiencia.</p>
                         </div>
-                    </div>
-                    
-                    <div class="flow-card miembro" data-step="4-3">
-                        <div class="card-header">
-                            <div class="card-icon miembro">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <polyline points="23 4 23 10 17 10"/>
-                                    <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
-                                </svg>
-                            </div>
-                            <div class="card-title-group">
-                                <p class="card-step">Paso 4.3</p>
-                                <h3 class="card-title">Continuidad como Miembro</h3>
-                            </div>
-                        </div>
-                        <p class="card-description">
-                            El Dromedario continúa su participación en la comunidad, pudiendo acceder a nuevas prácticas según su proceso.
-                        </p>
-                        <div class="card-tags">
-                            <span class="card-tag">Ciclo continuo</span>
-                            <span class="card-tag">Membresía activa</span>
+                        <div class="path-step" data-step="4b-3">
+                            <h5>Integración posterior</h5>
+                            <p>Sesión obligatoria dentro de 7 días.</p>
                         </div>
                     </div>
                 </div>
-            </section>
+            </div>
+        </section>
+        
+        <!-- Defense Summary -->
+        <div class="defense-section">
+            <div class="defense-header">
+                <h3>Elementos de Defensa Acumulados</h3>
+                <p>Cada paso construye protección legal</p>
+            </div>
+            
+            <div class="defense-grid">
+                <div class="defense-item">
+                    <div class="defense-item-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="8.5" cy="7" r="4"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h4>Membresía formal</h4>
+                        <p>No es cliente, es socio</p>
+                    </div>
+                </div>
+                <div class="defense-item">
+                    <div class="defense-item-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h4>Formación documentada</h4>
+                        <p>No es entrega irresponsable</p>
+                    </div>
+                </div>
+                <div class="defense-item">
+                    <div class="defense-item-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h4>Participación física</h4>
+                        <p>No es distribución, es práctica colectiva</p>
+                    </div>
+                </div>
+                <div class="defense-item">
+                    <div class="defense-item-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h4>Pool comunitario</h4>
+                        <p>No es stock comercial</p>
+                    </div>
+                </div>
+                <div class="defense-item">
+                    <div class="defense-item-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="8.5" cy="7" r="4"/>
+                            <polyline points="17 11 19 13 23 9"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h4>Evaluación individual</h4>
+                        <p>No es a demanda</p>
+                    </div>
+                </div>
+                <div class="defense-item">
+                    <div class="defense-item-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h4>Receta como respaldo</h4>
+                        <p>Intención terapéutica documentada</p>
+                    </div>
+                </div>
+                <div class="defense-item">
+                    <div class="defense-item-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                            <line x1="1" y1="10" x2="23" y2="10"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h4>Separación de entidades</h4>
+                        <p>El dinero no paga sustancia</p>
+                    </div>
+                </div>
+                <div class="defense-item">
+                    <div class="defense-item-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h4>Kit 100% legal</h4>
+                        <p>Envíos sin exposición</p>
+                    </div>
+                </div>
+            </div>
         </div>
         
-        <!-- Entities Diagram -->
-        <div class="diagram-section">
-            <h3 class="diagram-title">Separación de Entidades</h3>
+        <!-- Entities -->
+        <div class="entities-section">
+            <div class="entities-header">
+                <h3>Separación de Entidades</h3>
+            </div>
             
-            <div class="entities-diagram">
-                <div class="entity-box asociacion-box">
-                    <h3>Asociación C&D</h3>
+            <div class="entities-grid">
+                <div class="entity-box asociacion">
+                    <h4>Asociación C&D</h4>
                     <p class="subtitle">Sin fines de lucro</p>
                     <ul class="entity-list">
                         <li class="yes">
@@ -973,7 +1806,7 @@
                         </li>
                         <li class="yes">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-                            Autocultivo comunitario
+                            Pool comunitario
                         </li>
                         <li class="yes">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
@@ -981,60 +1814,50 @@
                         </li>
                         <li class="yes">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-                            Círculos de integración
+                            Kit de participación
                         </li>
                         <li class="no">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                            No factura
-                        </li>
-                        <li class="no">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                            No vende / distribuye
+                            No factura / No vende
                         </li>
                     </ul>
                 </div>
                 
-                <div class="connection-arrows">
-                    <svg viewBox="0 0 60 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <line x1="5" y1="12" x2="55" y2="12"/>
-                        <polyline points="50 7 55 12 50 17"/>
-                        <polyline points="10 7 5 12 10 17"/>
+                <div class="entities-connector">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                        <polyline points="12 5 19 12 12 19"/>
                     </svg>
-                    <p class="connection-label">Contratos de servicios (no sustancias)</p>
-                    <svg viewBox="0 0 60 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <line x1="5" y1="12" x2="55" y2="12"/>
-                        <polyline points="50 7 55 12 50 17"/>
-                        <polyline points="10 7 5 12 10 17"/>
+                    <span>Servicios educativos</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="19" y1="12" x2="5" y2="12"/>
+                        <polyline points="12 19 5 12 12 5"/>
                     </svg>
                 </div>
                 
-                <div class="entity-box spa-box">
-                    <h3>C&D Wellness SpA</h3>
+                <div class="entity-box spa">
+                    <h4>C&D Wellness SpA</h4>
                     <p class="subtitle">Entidad comercial</p>
                     <ul class="entity-list">
+                        <li class="yes">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            Talleres de formación
+                        </li>
                         <li class="yes">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
                             Venta de adaptógenos
                         </li>
                         <li class="yes">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-                            Cacao ceremonial
+                            Consultoría
                         </li>
                         <li class="yes">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-                            Talleres educativos
-                        </li>
-                        <li class="yes">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-                            Consultoría & documentación
-                        </li>
-                        <li class="yes">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-                            Factura & cobra
+                            Factura legalmente
                         </li>
                         <li class="no">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                            No toca sustancia fiscalizada
+                            Nunca toca sustancia
                         </li>
                     </ul>
                 </div>
@@ -1060,246 +1883,248 @@
     </div>
     
     <script>
-        // Step details data
         const stepDetails = {
             '1-1': {
-                phase: 'Fase 1 - Ingreso',
-                title: 'Solicitud de Ingreso',
+                phase: 'Día 1 — Ingreso Express',
+                title: 'Solicitud + Entrevista',
                 entity: 'miembro',
                 entityLabel: 'Acción del Interesado',
                 content: `
                     <h4>Descripción</h4>
-                    <p>El proceso inicia cuando una persona interesada completa el formulario de solicitud de membresía. Este formulario recoge información básica, motivaciones para unirse a la comunidad, expectativas y un compromiso inicial con los valores de la asociación.</p>
+                    <p>Proceso comprimido: formulario online seguido de videollamada de 30 minutos con un Camello para evaluar idoneidad.</p>
                     
-                    <h4>Información requerida</h4>
+                    <h4>Qué se evalúa</h4>
                     <ul class="detail-list">
-                        <li>Datos de contacto básicos</li>
-                        <li>Motivaciones personales</li>
-                        <li>Experiencia previa (si aplica)</li>
-                        <li>Expectativas de la membresía</li>
-                        <li>Compromiso con valores de la asociación</li>
+                        <li>Motivaciones reales</li>
+                        <li>Comprensión de valores comunitarios</li>
+                        <li>Contraindicaciones obvias</li>
+                        <li>Expectativas realistas</li>
                     </ul>
                     
                     <div class="detail-warning">
-                        <p><strong>Importante:</strong> No se solicita información médica ni se promete acceso a sustancias en este formulario. El enfoque es la pertenencia a una comunidad de estudio & práctica.</p>
+                        <p><strong>Clave:</strong> La entrevista documenta que el ingreso es voluntario e informado. No todos son aceptados.</p>
                     </div>
-                    
-                    <h4>Siguiente paso</h4>
-                    <p>Tras recibir la solicitud, se agenda una entrevista con facilitadores (Camellos) para conocer mejor al interesado.</p>
                 `
             },
             '1-2': {
-                phase: 'Fase 1 - Ingreso',
-                title: 'Entrevista con Camellos',
-                entity: 'asociacion',
-                entityLabel: 'Asociación C&D',
-                content: `
-                    <h4>Descripción</h4>
-                    <p>Los facilitadores de la asociación (Camellos) realizan una conversación con el interesado para evaluar su idoneidad, resolver dudas y establecer expectativas claras sobre lo que significa ser miembro.</p>
-                    
-                    <h4>Objetivos de la entrevista</h4>
-                    <ul class="detail-list">
-                        <li>Conocer las motivaciones reales del interesado</li>
-                        <li>Evaluar comprensión de los valores comunitarios</li>
-                        <li>Identificar posibles contraindicaciones</li>
-                        <li>Resolver dudas sobre la asociación</li>
-                        <li>Establecer expectativas realistas</li>
-                    </ul>
-                    
-                    <div class="detail-warning">
-                        <p><strong>Clave legal:</strong> La entrevista documenta que el ingreso es voluntario, informado y que el interesado comprende que no está "comprando un producto" sino uniéndose a una comunidad con prácticas internas.</p>
-                    </div>
-                    
-                    <h4>Resultado</h4>
-                    <p>La entrevista puede resultar en aprobación, rechazo o solicitud de más información. No todos los interesados son aceptados.</p>
-                `
-            },
-            '1-3': {
-                phase: 'Fase 1 - Ingreso',
-                title: 'Taller de Reducción de Riesgos',
+                phase: 'Día 1 — Ingreso Express',
+                title: 'Taller Reducción de Riesgos',
                 entity: 'spa',
                 entityLabel: 'C&D Wellness SpA',
                 content: `
                     <h4>Descripción</h4>
-                    <p>Formación obligatoria sobre uso consciente, interacciones, contraindicaciones y protocolos de seguridad. Este servicio es prestado y facturado por la SpA, no por la asociación.</p>
+                    <p>Formación intensiva de 4 horas sobre uso consciente. Es el único momento donde hay transacción económica, facturada por la SpA.</p>
                     
-                    <h4>Contenido del taller</h4>
+                    <h4>Contenido</h4>
                     <ul class="detail-list">
-                        <li>Farmacología básica de psilocibina</li>
-                        <li>Interacciones con medicamentos</li>
-                        <li>Contraindicaciones médicas y psicológicas</li>
-                        <li>Protocolos de preparación (set & setting)</li>
+                        <li>Farmacología básica</li>
+                        <li>Interacciones y contraindicaciones</li>
+                        <li>Protocolos de set & setting</li>
                         <li>Manejo de experiencias difíciles</li>
                         <li>Integración post-experiencia</li>
                     </ul>
                     
                     <div class="detail-warning">
-                        <p><strong>Separación de entidades:</strong> La SpA factura este servicio educativo. El dinero pagado es por <em>educación</em>, no por acceso a sustancias. Esto justifica ingresos de forma legal.</p>
+                        <p><strong>Separación de entidades:</strong> La SpA factura por <em>educación</em>. El dinero nunca paga sustancia.</p>
                     </div>
-                    
-                    <h4>Certificación</h4>
-                    <p>Al completar el taller, el participante recibe un certificado que habilita su ingreso formal a la asociación.</p>
                 `
             },
-            '1-4': {
-                phase: 'Fase 1 - Ingreso',
+            '1-3': {
+                phase: 'Día 1 — Ingreso Express',
                 title: 'Firma de Estatutos',
                 entity: 'asociacion',
                 entityLabel: 'Asociación C&D',
                 content: `
                     <h4>Descripción</h4>
-                    <p>El interesado firma formalmente los estatutos de la asociación, aceptando el reglamento interno, compromisos y derechos como miembro (Dromedario).</p>
+                    <p>Aceptación formal del reglamento interno. Con la firma, el interesado se convierte oficialmente en Dromedario.</p>
                     
-                    <h4>Documentos firmados</h4>
+                    <h4>Documentos</h4>
                     <ul class="detail-list">
                         <li>Estatutos de la asociación</li>
                         <li>Reglamento interno</li>
                         <li>Compromiso de confidencialidad</li>
-                        <li>Declaración de voluntariedad</li>
                         <li>Aceptación de responsabilidad personal</li>
                     </ul>
                     
                     <div class="detail-warning">
-                        <p><strong>Clave legal:</strong> Los estatutos NO mencionan "venta", "distribución" ni "productos". Hablan de "prácticas internas", "estudio", "cultivo comunitario" y "uso exclusivo de socios".</p>
+                        <p><strong>Clave legal:</strong> Los estatutos hablan de "prácticas internas" y "pool comunitario", nunca de "venta" ni "productos".</p>
                     </div>
+                `
+            },
+            '1-4': {
+                phase: 'Día 1 — Ingreso Express',
+                title: 'Envío de Kit',
+                entity: 'asociacion',
+                entityLabel: 'Asociación C&D',
+                content: `
+                    <h4>Descripción</h4>
+                    <p>Se despacha el kit de participación el mismo día. Contenido 100% legal.</p>
                     
-                    <h4>Resultado</h4>
-                    <p>Con la firma, el interesado se convierte oficialmente en Dromedario (miembro usuario) de la asociación.</p>
+                    <h4>Contenido del kit</h4>
+                    <ul class="detail-list">
+                        <li>Bolsa A: Fibra de coco (650g)</li>
+                        <li>Bolsa B: Vermiculita (300g)</li>
+                        <li>Instrucciones de mezcla</li>
+                        <li>Bolsa de devolución prepagada</li>
+                        <li>Código de lote para trazabilidad</li>
+                    </ul>
+                    
+                    <div class="detail-warning success">
+                        <p><strong>100% legal:</strong> Si interceptan el envío, es fibra de coco y vermiculita. Se vende en cualquier vivero.</p>
+                    </div>
                 `
             },
             '2-1': {
-                phase: 'Fase 2 - Participación',
-                title: 'Acceso al Portal de Miembros',
+                phase: 'Días 2-3 — Participación',
+                title: 'Recibe Kit',
                 entity: 'miembro',
                 entityLabel: 'Dromedario',
                 content: `
                     <h4>Descripción</h4>
-                    <p>El nuevo miembro recibe credenciales de acceso al portal exclusivo donde puede ver el calendario de actividades, recursos educativos y coordinar su participación en prácticas.</p>
+                    <p>El miembro recibe el kit en su domicilio. Despacho en 24 horas a cualquier punto de Chile.</p>
                     
-                    <h4>Funcionalidades del portal</h4>
-                    <ul class="detail-list">
-                        <li>Calendario de círculos y actividades</li>
-                        <li>Biblioteca de recursos educativos</li>
-                        <li>Directorio de facilitadores (Camellos)</li>
-                        <li>Sistema de solicitud de prácticas</li>
-                        <li>Foro interno de la comunidad</li>
-                        <li>Historial personal de participación</li>
-                    </ul>
-                    
-                    <div class="detail-warning">
-                        <p><strong>Importante:</strong> El portal NO es una "tienda" ni tiene "catálogo de productos". Es una herramienta de coordinación comunitaria.</p>
+                    <div class="detail-warning success">
+                        <p><strong>Sin exposición:</strong> El contenido es indistinguible de insumos de jardinería.</p>
                     </div>
                 `
             },
             '2-2': {
-                phase: 'Fase 2 - Participación',
-                title: 'Círculos de Práctica',
-                entity: 'asociacion',
-                entityLabel: 'Asociación C&D',
-                content: `
-                    <h4>Descripción</h4>
-                    <p>Encuentros comunitarios regulares donde los miembros comparten experiencias, procesan aprendizajes y fortalecen los vínculos de la comunidad.</p>
-                    
-                    <h4>Tipos de círculos</h4>
-                    <ul class="detail-list">
-                        <li>Círculos de integración post-experiencia</li>
-                        <li>Círculos de preparación (set & setting)</li>
-                        <li>Círculos de estudio micológico</li>
-                        <li>Círculos de meditación y respiración</li>
-                        <li>Círculos de bienvenida a nuevos miembros</li>
-                    </ul>
-                    
-                    <div class="detail-warning">
-                        <p><strong>Clave legal:</strong> Los círculos son actividades comunitarias legítimas que no involucran necesariamente sustancias. Construyen el tejido social que justifica la existencia de la asociación.</p>
-                    </div>
-                `
-            },
-            '2-3': {
-                phase: 'Fase 2 - Participación',
-                title: 'Autocultivo Comunitario',
-                entity: 'asociacion',
-                entityLabel: 'Asociación C&D',
-                content: `
-                    <h4>Descripción</h4>
-                    <p>Los miembros participan en prácticas de cultivo colectivo. El resultado de este cultivo es de uso exclusivo de los socios que participaron en el proceso.</p>
-                    
-                    <h4>Características del modelo</h4>
-                    <ul class="detail-list">
-                        <li>Cultivo colectivo, no individual</li>
-                        <li>Participación activa de los miembros</li>
-                        <li>No hay "stock" ni "inventario"</li>
-                        <li>Uso exclusivo de participantes</li>
-                        <li>Documentación de trazabilidad interna</li>
-                    </ul>
-                    
-                    <div class="detail-warning">
-                        <p><strong>Clave legal:</strong> Este modelo replica la lógica de los clubes cannábicos que han resistido mejor jurídicamente: no hay "producto" que se "entrega", hay una práctica colectiva cuyos frutos son de uso interno.</p>
-                    </div>
-                    
-                    <h4>Diferencia con distribución</h4>
-                    <p>No existe una "línea de productos", un "catálogo" ni un "stock asignado a individuos". El cultivo es parte de la práctica comunitaria.</p>
-                `
-            },
-            '3-1': {
-                phase: 'Fase 3 - Aprovisionamiento',
-                title: 'Solicitud de Participación',
+                phase: 'Días 2-3 — Participación',
+                title: 'Prepara Sustrato',
                 entity: 'miembro',
                 entityLabel: 'Dromedario',
                 content: `
                     <h4>Descripción</h4>
-                    <p>Cuando un Dromedario desea participar en una práctica que involucra hongos con psilocibina, realiza una solicitud a través del portal interno.</p>
+                    <p>El miembro hidrata la fibra de coco y la mezcla con vermiculita según instrucciones. Trabajo de 30 minutos.</p>
                     
-                    <h4>Información de la solicitud</h4>
+                    <h4>Pasos</h4>
                     <ul class="detail-list">
-                        <li>Tipo de práctica solicitada</li>
-                        <li>Contexto y propósito personal</li>
-                        <li>Fechas de disponibilidad</li>
-                        <li>Estado de salud actual</li>
-                        <li>Medicamentos en uso (si aplica)</li>
+                        <li>Colocar fibra de coco en recipiente</li>
+                        <li>Agregar agua tibia según medida</li>
+                        <li>Esperar que se expanda</li>
+                        <li>Agregar vermiculita</li>
+                        <li>Mezclar hasta homogenizar</li>
+                        <li>Envasar en bolsa de devolución</li>
+                    </ul>
+                    
+                    <div class="detail-warning success">
+                        <p><strong>Participación real:</strong> Sin sustrato preparado no hay cultivo. El miembro participó en etapa esencial del proceso.</p>
+                    </div>
+                `
+            },
+            '2-3': {
+                phase: 'Días 2-3 — Participación',
+                title: 'Documenta',
+                entity: 'miembro',
+                entityLabel: 'Dromedario',
+                content: `
+                    <h4>Descripción</h4>
+                    <p>El miembro toma foto del proceso como evidencia de participación real.</p>
+                    
+                    <h4>Qué fotografiar</h4>
+                    <ul class="detail-list">
+                        <li>Kit recibido</li>
+                        <li>Proceso de mezcla</li>
+                        <li>Sustrato finalizado</li>
                     </ul>
                     
                     <div class="detail-warning">
-                        <p><strong>Importante:</strong> La solicitud NO es un "pedido" ni una "compra". Es una manifestación de interés en participar de una práctica comunitaria.</p>
+                        <p><strong>Evidencia defensiva:</strong> Estas fotos demuestran que el miembro participó físicamente en el proceso de cultivo.</p>
+                    </div>
+                `
+            },
+            '2-4': {
+                phase: 'Días 2-3 — Participación',
+                title: 'Envía de Vuelta',
+                entity: 'miembro',
+                entityLabel: 'Dromedario',
+                content: `
+                    <h4>Descripción</h4>
+                    <p>El miembro despacha el sustrato preparado a la asociación usando la etiqueta prepagada incluida en el kit.</p>
+                    
+                    <h4>Importante</h4>
+                    <ul class="detail-list">
+                        <li>Usar bolsa de devolución incluida</li>
+                        <li>Incluir código de lote visible</li>
+                        <li>Conservar número de seguimiento</li>
+                    </ul>
+                    
+                    <div class="detail-warning success">
+                        <p><strong>Momento clave:</strong> La confirmación de envío activa el acceso al pool comunitario.</p>
+                    </div>
+                `
+            },
+            '3-1': {
+                phase: 'Días 3-4 — Habilitación',
+                title: 'Confirmación de Envío',
+                entity: 'asociacion',
+                entityLabel: 'Asociación C&D',
+                content: `
+                    <h4>Descripción</h4>
+                    <p>La asociación confirma que el envío está en camino (código de seguimiento) o recibido.</p>
+                    
+                    <h4>Esto activa</h4>
+                    <ul class="detail-list">
+                        <li>Registro de participación en el sistema</li>
+                        <li>Habilitación para acceder al pool</li>
+                        <li>Inicio de proceso de evaluación</li>
+                    </ul>
+                    
+                    <div class="detail-warning">
+                        <p><strong>Lógica:</strong> El miembro ya aportó al sistema. Su sustrato abastecerá futuras cosechas mientras accede al pool existente.</p>
                     </div>
                 `
             },
             '3-2': {
-                phase: 'Fase 3 - Aprovisionamiento',
-                title: 'Evaluación por Facilitador',
+                phase: 'Días 3-4 — Habilitación',
+                title: 'Evaluación Individual',
                 entity: 'asociacion',
                 entityLabel: 'Asociación C&D',
                 content: `
                     <h4>Descripción</h4>
-                    <p>Un Camello (facilitador) evalúa cada solicitud de manera individual, considerando el proceso personal del miembro, su historial en la comunidad y el contexto apropiado.</p>
+                    <p>Un facilitador revisa el perfil del miembro y determina la modalidad apropiada.</p>
                     
-                    <h4>Criterios de evaluación</h4>
+                    <h4>Factores considerados</h4>
                     <ul class="detail-list">
-                        <li>Participación previa en círculos</li>
-                        <li>Tiempo desde última práctica</li>
-                        <li>Estado emocional y mental actual</li>
-                        <li>Contraindicaciones médicas</li>
-                        <li>Claridad de intención</li>
-                        <li>Disponibilidad de contexto adecuado</li>
+                        <li>Receta médica (si aplica)</li>
+                        <li>Resultados del taller</li>
+                        <li>Entrevista inicial</li>
+                        <li>Contexto personal actual</li>
                     </ul>
                     
                     <div class="detail-warning">
-                        <p><strong>Clave legal:</strong> Esta evaluación individual demuestra que no hay "entrega automática" ni "venta a demanda". Cada participación es considerada en su contexto específico.</p>
+                        <p><strong>Clave legal:</strong> La evaluación individual demuestra que no hay "entrega automática". Cada caso se considera específicamente.</p>
                     </div>
-                    
-                    <h4>Posibles resultados</h4>
-                    <p>Aprobación, postergación (si no es el momento adecuado), o derivación a otras prácticas preparatorias.</p>
                 `
             },
             '3-3': {
-                phase: 'Fase 3 - Aprovisionamiento',
-                title: 'Asignación de Práctica',
+                phase: 'Días 3-4 — Habilitación',
+                title: 'Acceso al Portal',
+                entity: 'miembro',
+                entityLabel: 'Dromedario',
+                content: `
+                    <h4>Descripción</h4>
+                    <p>El miembro recibe credenciales de acceso al portal exclusivo.</p>
+                    
+                    <h4>Funcionalidades</h4>
+                    <ul class="detail-list">
+                        <li>Calendario de actividades</li>
+                        <li>Sistema de solicitud de prácticas</li>
+                        <li>Recursos educativos</li>
+                        <li>Historial de participación</li>
+                    </ul>
+                `
+            },
+            '4a-1': {
+                phase: 'Vía A — Práctica Acompañada',
+                title: 'Asignación de Contexto',
                 entity: 'asociacion',
                 entityLabel: 'Asociación C&D',
                 content: `
                     <h4>Descripción</h4>
-                    <p>Tras la aprobación, se agenda la participación del Dromedario en un contexto específico: puede ser un círculo grupal, una sesión acompañada individual, o una práctica educativa.</p>
+                    <p>Se agenda la participación en un contexto específico según disponibilidad y preferencia.</p>
                     
-                    <h4>Tipos de contextos</h4>
+                    <h4>Opciones</h4>
                     <ul class="detail-list">
                         <li>Círculo ceremonial grupal</li>
                         <li>Sesión individual acompañada</li>
@@ -1308,115 +2133,107 @@
                     </ul>
                     
                     <div class="detail-warning">
-                        <p><strong>Clave legal:</strong> La práctica siempre ocurre en un CONTEXTO definido, no como "entrega de producto para uso libre". Esto distingue radicalmente el modelo de la distribución.</p>
+                        <p><strong>Clave:</strong> La práctica siempre ocurre en un CONTEXTO definido, no como "entrega para uso libre".</p>
                     </div>
-                    
-                    <h4>Documentación</h4>
-                    <p>Se genera un registro interno con fecha, contexto, facilitadores responsables y participantes.</p>
                 `
             },
-            '3-4': {
-                phase: 'Fase 3 - Aprovisionamiento',
-                title: 'Consumo Contextualizado',
+            '4a-2': {
+                phase: 'Vía A — Práctica Acompañada',
+                title: 'Práctica in situ',
                 entity: 'asociacion',
                 entityLabel: 'Asociación C&D',
                 content: `
                     <h4>Descripción</h4>
-                    <p>La práctica ocurre en el contexto acordado, con presencia y acompañamiento de facilitadores (Camellos). No hay "entrega" de sustancia sino participación en una práctica comunitaria.</p>
+                    <p>La experiencia ocurre en espacio de la asociación con facilitadores presentes.</p>
                     
-                    <h4>Elementos del contexto</h4>
+                    <h4>Elementos</h4>
                     <ul class="detail-list">
-                        <li>Espacio físico preparado (set & setting)</li>
+                        <li>Espacio preparado (set & setting)</li>
                         <li>Facilitadores presentes</li>
                         <li>Protocolo de seguridad activo</li>
-                        <li>Tiempo de preparación previo</li>
-                        <li>Espacio de cierre e integración</li>
+                        <li>Espacio de cierre incluido</li>
                     </ul>
                     
                     <div class="detail-warning">
-                        <p><strong>Diferencia fundamental:</strong> El Dromedario NO "recibe un producto para llevarse". Participa de una práctica que ocurre en un lugar y momento específico, con acompañamiento. Esto es lo que diferencia una asociación de un punto de distribución.</p>
+                        <p><strong>Diferencia fundamental:</strong> El miembro no "recibe producto para llevarse". Participa de una práctica en lugar y momento específico.</p>
                     </div>
-                    
-                    <h4>Lo que NO ocurre</h4>
-                    <p>No hay "menú de dosis", no hay "stock asignado", no hay "entrega para uso posterior fuera del contexto".</p>
                 `
             },
-            '4-1': {
-                phase: 'Fase 4 - Integración',
-                title: 'Sesión de Integración',
+            '4a-3': {
+                phase: 'Vía A — Práctica Acompañada',
+                title: 'Integración Inmediata',
                 entity: 'asociacion',
                 entityLabel: 'Asociación C&D',
                 content: `
                     <h4>Descripción</h4>
-                    <p>Espacio de reflexión post-práctica donde facilitadores acompañan al Dromedario a procesar su experiencia, extraer aprendizajes e integrarlos a su vida cotidiana.</p>
+                    <p>Espacio de cierre el mismo día para procesar la experiencia inicial.</p>
                     
-                    <h4>Elementos de la integración</h4>
-                    <ul class="detail-list">
-                        <li>Conversación sobre la experiencia</li>
-                        <li>Identificación de insights</li>
-                        <li>Herramientas de integración</li>
-                        <li>Recomendaciones de autocuidado</li>
-                        <li>Derivación si es necesario</li>
-                    </ul>
-                    
-                    <div class="detail-warning">
-                        <p><strong>Valor agregado:</strong> La integración demuestra que la asociación se preocupa por el proceso completo del miembro, no solo por la "entrega de sustancia".</p>
+                    <div class="detail-warning success">
+                        <p><strong>Modelo más seguro:</strong> Esta vía tiene menor exposición legal porque nunca hay "entrega" de material.</p>
                     </div>
                 `
             },
-            '4-2': {
-                phase: 'Fase 4 - Integración',
-                title: 'Registro & Documentación',
-                entity: 'asociacion',
-                entityLabel: 'Asociación C&D',
+            '4b-1': {
+                phase: 'Vía B — Práctica Autónoma',
+                title: 'Asignación de Porción',
+                entity: 'autonoma',
+                entityLabel: 'Práctica Autónoma',
                 content: `
                     <h4>Descripción</h4>
-                    <p>Se documenta la participación del miembro para trazabilidad interna. Esta documentación es confidencial y no contiene información que pueda ser usada externamente.</p>
+                    <p>Se facilita al miembro una porción del pool comunitario según su proceso personal.</p>
                     
-                    <h4>Información registrada</h4>
+                    <h4>Características</h4>
                     <ul class="detail-list">
-                        <li>Fecha y tipo de práctica</li>
-                        <li>Facilitadores responsables</li>
-                        <li>Contexto general</li>
-                        <li>Observaciones relevantes</li>
-                        <li>Seguimiento recomendado</li>
+                        <li>Del pool existente (no "su" cosecha)</li>
+                        <li>Cantidad según evaluación</li>
+                        <li>Sin "menú" de opciones</li>
+                        <li>Documentación de trazabilidad</li>
                     </ul>
                     
                     <div class="detail-warning">
-                        <p><strong>Clave legal:</strong> La documentación demuestra trazabilidad y seriedad, pero está diseñada para NO ser autoincriminatoria. No menciona cantidades, dosificaciones específicas ni lenguaje de retail.</p>
+                        <p><strong>Defensa:</strong> El miembro no "compra". Accede al fruto comunitario al que contribuyó con su participación.</p>
                     </div>
                 `
             },
-            '4-3': {
-                phase: 'Fase 4 - Integración',
-                title: 'Continuidad como Miembro',
-                entity: 'miembro',
-                entityLabel: 'Dromedario',
+            '4b-2': {
+                phase: 'Vía B — Práctica Autónoma',
+                title: 'Compromiso de Reporte',
+                entity: 'autonoma',
+                entityLabel: 'Práctica Autónoma',
                 content: `
                     <h4>Descripción</h4>
-                    <p>El Dromedario continúa su vida como miembro activo de la comunidad, pudiendo participar en círculos, actividades educativas y, cuando sea apropiado, solicitar nuevas prácticas.</p>
+                    <p>El miembro firma compromiso de reportar experiencia y participar en integración.</p>
                     
-                    <h4>Actividades continuas</h4>
+                    <h4>Compromisos</h4>
                     <ul class="detail-list">
-                        <li>Participación en círculos de integración</li>
-                        <li>Asistencia a talleres educativos</li>
-                        <li>Colaboración en actividades comunitarias</li>
-                        <li>Mentoría a nuevos miembros (opcional)</li>
-                        <li>Contribución al cultivo comunitario</li>
+                        <li>Reportar dentro de 7 días</li>
+                        <li>No transferir a terceros</li>
+                        <li>Uso exclusivamente personal</li>
+                        <li>Participar en sesión de integración</li>
                     </ul>
                     
                     <div class="detail-warning">
-                        <p><strong>Modelo sostenible:</strong> La membresía no es "transaccional" (pagar → recibir sustancia). Es una pertenencia continua a una comunidad con prácticas diversas.</p>
+                        <p><strong>Clave legal:</strong> El compromiso demuestra vínculo continuo con la comunidad, no una transacción que termina en la "entrega".</p>
                     </div>
+                `
+            },
+            '4b-3': {
+                phase: 'Vía B — Práctica Autónoma',
+                title: 'Integración Posterior',
+                entity: 'autonoma',
+                entityLabel: 'Práctica Autónoma',
+                content: `
+                    <h4>Descripción</h4>
+                    <p>Sesión obligatoria con facilitadores dentro de 7 días para procesar la experiencia.</p>
                     
-                    <h4>Evolución posible</h4>
-                    <p>Con el tiempo, algunos Dromedarios pueden ser invitados a formarse como Camellos (facilitadores), contribuyendo así al crecimiento orgánico de la comunidad.</p>
+                    <div class="detail-warning">
+                        <p><strong>Cierra el ciclo:</strong> La integración demuestra que la asociación acompaña el proceso completo, no solo facilita material.</p>
+                    </div>
                 `
             }
         };
         
-        // DOM elements
-        const cards = document.querySelectorAll('.flow-card');
+        const allClickables = document.querySelectorAll('.flow-card, .path-step');
         const detailPanel = document.getElementById('detailPanel');
         const overlay = document.getElementById('overlay');
         const detailClose = document.getElementById('detailClose');
@@ -1425,7 +2242,6 @@
         const detailEntity = document.getElementById('detailEntity');
         const detailBody = document.getElementById('detailBody');
         
-        // Open detail panel
         function openDetail(step) {
             const data = stepDetails[step];
             if (!data) return;
@@ -1439,30 +2255,25 @@
             detailPanel.classList.add('open');
             overlay.classList.add('open');
             
-            // Mark active card
-            cards.forEach(c => c.classList.remove('active'));
+            allClickables.forEach(c => c.classList.remove('active'));
             document.querySelector(`[data-step="${step}"]`)?.classList.add('active');
         }
         
-        // Close detail panel
         function closeDetail() {
             detailPanel.classList.remove('open');
             overlay.classList.remove('open');
-            cards.forEach(c => c.classList.remove('active'));
+            allClickables.forEach(c => c.classList.remove('active'));
         }
         
-        // Event listeners
-        cards.forEach(card => {
-            card.addEventListener('click', () => {
-                const step = card.dataset.step;
-                openDetail(step);
+        allClickables.forEach(item => {
+            item.addEventListener('click', () => {
+                const step = item.dataset.step;
+                if (step) openDetail(step);
             });
         });
         
         detailClose.addEventListener('click', closeDetail);
         overlay.addEventListener('click', closeDetail);
-        
-        // Keyboard navigation
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') closeDetail();
         });
